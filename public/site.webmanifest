@@ -1,0 +1,22 @@
+{
+  "name": "Tapan Vyas | Cinematographer & Director of Photography",
+  "short_name": "Tapan Vyas",
+  "description": "Official portfolio of cinematographer and Director of Photography Tapan Vyas.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#06050a",
+  "theme_color": "#06050a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
