@@ -9,7 +9,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { services } from '../data/services';
+import { services, workTypes } from '../data/services';
 import { gsap, ScrollTrigger } from '../utils/scrollTrigger';
 
 // ── Accents ───────────────────────────────────────────────────
@@ -411,7 +411,7 @@ export default function Services() {
               fontWeight: 300, color: 'var(--white)', letterSpacing: '0.1em',
               textTransform: 'uppercase'
             }}>
-              Services Index
+              Types of Work
             </h2>
             <div style={{
               width: '40px', height: '1px', background: 'var(--saffron)',
@@ -426,7 +426,7 @@ export default function Services() {
             maxWidth: '1200px',
             margin: '0 auto',
           }}>
-            {services.map((service, i) => {
+            {workTypes.map((service, i) => {
               const accent = ACCENTS[i % ACCENTS.length];
               const Icon = ICONS[service.icon] || ICONS.film;
 

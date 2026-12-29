@@ -12,6 +12,7 @@ import Navbar          from './components/layout/Navbar';
 import Footer          from './components/layout/Footer';
 import PageTransition  from './components/layout/PageTransition';
 import SeoHead         from './components/layout/SeoHead';
+import NotFound        from './pages/NotFound';
 import CustomCursor    from './components/ui/CustomCursor';
 import SmoothScrollProvider from './components/layout/SmoothScrollProvider';
 import { ThemeProvider } from './hooks/useTheme';
@@ -144,62 +145,6 @@ function AnimatedRoutes() {
   );
 }
 
-// ── 404 Page ─────────────────────────────────────────────────
-function NotFound() {
-  return (
-    <div
-      style={{
-        minHeight: '100dvh',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: '1.5rem',
-        textAlign: 'center',
-        padding: '2rem',
-      }}
-    >
-      <span
-        style={{
-          fontFamily: 'var(--font-devanagari)',
-          fontSize: 'var(--text-sm)',
-          color: 'var(--saffron)',
-          letterSpacing: '0.2em',
-          textTransform: 'uppercase',
-        }}
-      >
-        ॐ
-      </span>
-      <h1
-        style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'var(--text-4xl)',
-          color: 'var(--white)',
-        }}
-      >
-        404
-      </h1>
-      <p style={{ color: 'var(--white-muted)' }}>
-        This frame doesn't exist.
-      </p>
-      <a
-        href="/"
-        style={{
-          color: 'var(--saffron-light)',
-          fontFamily: 'var(--font-body)',
-          fontSize: 'var(--text-sm)',
-          letterSpacing: '0.12em',
-          textTransform: 'uppercase',
-          borderBottom: '1px solid var(--saffron)',
-          paddingBottom: '2px',
-          transition: 'color 200ms ease',
-        }}
-      >
-        Return Home
-      </a>
-    </div>
-  );
-}
 
 // ── Root App ─────────────────────────────────────────────────
 export default function App() {

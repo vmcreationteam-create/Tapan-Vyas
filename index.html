@@ -80,9 +80,30 @@
       #intro small {
         color: #c8a96e;
         font: 400 0.7rem / 1 'DM Sans', system-ui, sans-serif;
-        letter-spacing: 0.28em;
-        text-indent: 0.28em;
+        letter-spacing: 0.08em;
+        text-indent: 0.08em;
       }
+      #intro .hud {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template: auto 1fr auto / 1fr 1fr;
+        padding: clamp(1.25rem, 3vw, 2.25rem);
+        color: #c8a96e;
+        font: 400 0.7rem / 1.4 ui-monospace, Consolas, monospace;
+        letter-spacing: 0.12em;
+        animation: intro-fade 0.2s 0.7s ease-out forwards;
+      }
+      #intro .hud > :nth-child(even) { text-align: right; }
+      #intro .hud > :nth-child(n + 3) { align-self: end; grid-row: 3; }
+      #intro .stop { display: inline-block; height: 1.4em; overflow: hidden; vertical-align: bottom; }
+      #intro .stop b {
+        display: block;
+        font-weight: 400;
+        white-space: pre;
+        animation: stop-down 0.45s 0.4s steps(6, end) forwards;
+      }
+      @keyframes stop-down { to { transform: translateY(-8.4em); } }
       @keyframes iris-open { to { transform: translate(31px, -75px); } }
       @keyframes iris-turn { from { transform: rotate(-50deg); } }
       @keyframes intro-fade { to { opacity: 0; } }
@@ -103,7 +124,17 @@
           <g transform="rotate(315)"><path d="M0 0H220V224Z" /></g>
         </g>
       </svg>
-      <p>Tapan Vyas<small>Cinematographer</small></p>
+      <p>Tapan Vyas<small>Cinematographer · Director · Producer</small></p>
+      <div class="hud">
+        <span>24 FPS</span><span>SHUTTER 180°</span>
+        <span>ISO 800 &nbsp; 5600K</span><span>T<span class="stop"><b>16
+11
+8
+5.6
+4
+2.8
+2</b></span></span>
+      </div>
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

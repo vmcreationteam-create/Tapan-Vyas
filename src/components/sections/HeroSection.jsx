@@ -134,7 +134,7 @@ export default function HeroSection({
       {/* ── Left Content (Text & Buttons) ── */}
       <div className="hero-content">
         <div className="hero-text-wrapper">
-          <p className="hero-eyebrow">Cinematographer · Director of Photography</p>
+          <p className="hero-eyebrow">Cinematographer · Director · Producer</p>
           <h1 className="hero-title">{name}</h1>
 
           {/* Saffron → crimson → teal gradient rule */}

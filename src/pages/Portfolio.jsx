@@ -8,6 +8,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import SectionHeading from '../components/ui/SectionHeading';
 import ReelCard from '../components/reel/ReelCard';
 import { reels, reelCategories } from '../data/reels';
@@ -54,8 +55,27 @@ function FilterPill({ label, active, onClick }) {
     );
 }
 
+// ── List view: one row per title ──────────────────────────────
+function ReelList({ reels }) {
+    return (
+        <ul className="reel-list">
+            {reels.map((reel) => (
+                <li key={reel.slug}>
+                    <Link to={`/portfolio/${reel.slug}`}>
+                        <span className="reel-list-title">{reel.title}</span>
+                        <span>Directed by {reel.credits.director}</span>
+                        <span className="reel-list-category">{reel.category}</span>
+                        <span>{reel.year}</span>
+                    </Link>
+                </li>
+            ))}
+        </ul>
+    );
+}
+
 export default function Portfolio() {
     const [activeCategory, setActiveCategory] = useState('All');
+    const [view, setView] = useState('Grid');
 
     const filtered = useMemo(
         () =>
@@ -80,26 +100,16 @@ export default function Portfolio() {
                 <SectionHeading
                     eyebrow="Portfolio"
                     heading="Work"
-                    sub="All films, commercials, music videos, and creative direction projects."
+                    sub="Feature films and web series photographed, and in three cases directed, by Tapan Vyas."
                     accentColor="var(--teal-light)"
                     level="h1"
                     animate={false}
                     style={{ marginBottom: 'var(--space-8)' }}
                 />
 
-                {/* ── Filter bar ── */}
-                <div
-                    style={{
-                        display: 'flex',
-                        flexWrap: 'wrap',
-                        gap: '0.6rem',
-                        marginBottom: 'var(--space-12)',
-                        paddingBottom: 'var(--space-8)',
-                        borderBottom: '1px solid rgba(200,169,110,0.08)',
-                    }}
-                    role="group"
-                    aria-label="Filter by category"
-                >
+                {/* ── Filter bar + view switch ── */}
+                <div className="portfolio-controls">
+                <div className="pill-group" role="group" aria-label="Filter by category">
                     {reelCategories.map((cat) => (
                         <FilterPill
                             key={cat}
@@ -109,8 +119,14 @@ export default function Portfolio() {
                         />
                     ))}
                 </div>
+                <div className="pill-group" role="group" aria-label="View">
+                    {['Grid', 'List'].map((name) => (
+                        <FilterPill key={name} label={name} active={view === name} onClick={() => setView(name)} />
+                    ))}
+                </div>
+                </div>
 
-                {/* ── Reel grid with AnimatePresence ── */}
+                {view === 'List' ? <ReelList reels={filtered} /> : (
                 <div
                     style={{
                         display: 'grid',
@@ -137,6 +153,7 @@ export default function Portfolio() {
                         ))}
                     </AnimatePresence>
                 </div>
+                )}
 
                 {/* Empty state */}
                 {filtered.length === 0 && (
@@ -160,6 +177,38 @@ export default function Portfolio() {
             </div>
 
             <style>{`
+        .portfolio-controls {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 1rem 2rem;
+          margin-bottom: var(--space-12);
+          padding-bottom: var(--space-8);
+          border-bottom: var(--border-ornament);
+        }
+        .pill-group { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .reel-list { list-style: none; }
+        .reel-list a {
+          display: grid;
+          grid-template-columns: 2fr 2fr 1fr 4rem;
+          gap: 0.25rem 1.5rem;
+          align-items: baseline;
+          padding: 1rem 0.5rem;
+          border-bottom: var(--border-ornament);
+          color: var(--white-muted);
+          font-size: var(--text-sm);
+          transition: background 200ms ease, padding 200ms ease;
+        }
+        .reel-list a > :last-child { text-align: right; }
+        .reel-list a:hover, .reel-list a:focus-visible { background: var(--off-black); padding-inline: 1rem; }
+        .reel-list-title { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.2; color: var(--white); }
+        .reel-list a:hover .reel-list-title { color: var(--saffron); }
+        @media (max-width: 680px) {
+          .reel-list a { grid-template-columns: 1fr auto; }
+          .reel-list a > :nth-child(2) { grid-area: 2 / 1; }
+          .reel-list a > :last-child { grid-area: 1 / 2; }
+          .reel-list-category { grid-area: 2 / 2; }
+        }
         @media (max-width: 900px) { .portfolio-grid { grid-template-columns: repeat(2, 1fr) !important; } }
         @media (max-width: 540px) { .portfolio-grid { grid-template-columns: 1fr !important; } }
       `}</style>

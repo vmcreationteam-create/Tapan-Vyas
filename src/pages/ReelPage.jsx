@@ -551,6 +551,10 @@ export default function ReelPage() {
 
 
 
+        <p style={{ fontSize: 'var(--text-md)', lineHeight: 1.8, color: 'var(--white-dim)' }}>
+          {reel.description}
+        </p>
+
         {/* Credits */}
         {reel.credits && (
           <>

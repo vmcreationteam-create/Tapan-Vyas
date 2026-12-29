@@ -28,9 +28,9 @@ const PAGES = {
     crumb: 'About',
   },
   '/services': {
-    title: 'Cinematography Services | Tapan Vyas — DOP for Films & Commercials',
+    title: 'Cinematography, Film Direction & Production | Tapan Vyas',
     description:
-      'Cinematography, commercial filmmaking, music videos, short films, creative direction and advertisement production across India by Tapan Vyas.',
+      'Cinematography, film direction and film production by Tapan Vyas for feature films, web series, commercials, music videos and short films across India.',
     crumb: 'Services',
   },
   '/contact': {
@@ -55,7 +55,7 @@ const person = {
   '@type': 'Person',
   '@id': PERSON_ID,
   name: 'Tapan Vyas',
-  jobTitle: ['Cinematographer', 'Director of Photography'],
+  jobTitle: ['Cinematographer', 'Director of Photography', 'Film Director', 'Film Producer'],
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/profile_picture.webp`,
   email: `mailto:${contactInfo.email}`,
@@ -104,6 +104,7 @@ function filmSchema(reel, description) {
   return {
     '@type': reel.category === 'Web Series' ? 'TVSeries' : 'Movie',
     name: reel.title,
+    description: reel.description,
     url: `${SITE_URL}/portfolio/${reel.slug}`,
     image: absolute(reel.thumbnailUrl),
     director: people(credits.director),
