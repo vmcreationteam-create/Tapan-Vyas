@@ -8,6 +8,7 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { Instagram, Youtube, Linkedin, Film, Facebook } from 'lucide-react';
 import { socialLinks, contactInfo } from '../../data/socialLinks';
+import { askAgain } from '../../utils/analytics';
 
 // ── Social icon map (Lucide doesn't have Vimeo) ──────────────
 const ICON_MAP = {
@@ -264,6 +265,19 @@ export default function Footer() {
           >
             © <span suppressHydrationWarning>{year}</span> Tapan Vyas. All rights reserved.
           </p>
+          <button type="button" className="cookie-settings" onClick={askAgain}>Cookie settings</button>
+          <style>{`
+            .cookie-settings {
+              padding: 0.6rem 0;
+              background: none;
+              border: 0;
+              font-family: var(--font-body);
+              font-size: var(--text-xs);
+              letter-spacing: 0.06em;
+              color: var(--white-muted);
+            }
+            .cookie-settings:hover { color: var(--saffron); }
+          `}</style>
           <a
             href="https://vnm-portfolio.vercel.app/"
             target="_blank"

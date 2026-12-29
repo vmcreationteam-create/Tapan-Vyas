@@ -10,6 +10,7 @@ import { AnimatePresence } from 'framer-motion';
 
 import Navbar          from './components/layout/Navbar';
 import Footer          from './components/layout/Footer';
+import ConsentBar      from './components/layout/ConsentBar';
 import PageTransition  from './components/layout/PageTransition';
 import SeoHead         from './components/layout/SeoHead';
 import NotFound        from './pages/NotFound';
@@ -162,6 +163,7 @@ export default function App() {
         </main>
 
         <Footer />
+        <ConsentBar />
       </SmoothScrollProvider>
     </ThemeProvider>
   );
