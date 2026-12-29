@@ -62,7 +62,7 @@ export default function ReelCard({ reel, index = 0 }) {
           // Subtle glow on hover matching accent
           boxShadow: hovered
             ? `0 8px 40px ${accent.replace(')', ', 0.2)').replace('var(', 'rgba(').replace('--saffron', '232,132,26').replace('--crimson', '181,21,43').replace('--teal-light', '38,168,190').replace('--gold', '200,169,110')}`
-            : '0 4px 20px rgba(0,0,0,0.4)',
+            : '0 4px 18px rgba(26,20,12,0.16)',
           transition: 'box-shadow 400ms ease',
         }}
       >
@@ -78,7 +78,7 @@ export default function ReelCard({ reel, index = 0 }) {
             title={reel.title}
             eager={index < 3}
             sizes="(max-width: 540px) 90vw, (max-width: 900px) 45vw, 400px"
-            category={reel.category}
+            aspectRatio="4/5"
             accentColor={accent}
             showPlay
           />
@@ -104,7 +104,7 @@ export default function ReelCard({ reel, index = 0 }) {
       <div
         style={{
           display: 'flex',
-          alignItems: 'center',
+          alignItems: 'baseline',
           justifyContent: 'space-between',
           paddingInline: '2px',
         }}
@@ -124,7 +124,9 @@ export default function ReelCard({ reel, index = 0 }) {
           >
             {reel.title}
           </p>
-
+          <p style={{ fontSize: 'var(--text-xs)', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--white-muted)', marginTop: '0.3rem' }}>
+            {reel.category}
+          </p>
         </div>
 
         {/* Year badge */}

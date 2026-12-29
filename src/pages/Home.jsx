@@ -8,10 +8,10 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 import HeroSection        from '../components/sections/HeroSection';
+import CTASection         from '../components/sections/CTASection';
 
 import SectionHeading     from '../components/ui/SectionHeading';
 import VideoPlaceholder   from '../components/ui/VideoPlaceholder';
-import useScrollReveal    from '../hooks/useScrollReveal';
 import { projects }       from '../data/projects';
 
 // Lazy load heavy scroll section
@@ -63,7 +63,7 @@ function SelectedProjectCard({ project, index }) {
             thumbnailUrl={project.thumbnailUrl}
             title={project.title}
             accentColor={project.accentColor || 'var(--saffron)'}
-            aspectRatio="16/9"
+            aspectRatio="3/2"
           />
         </div>
       </div>
@@ -183,79 +183,6 @@ function SelectedProjects() {
           }
         }
       `}</style>
-    </section>
-  );
-}
-
-// ── CTA Section ───────────────────────────────────────────────
-function CTASection() {
-  const ref = useScrollReveal({ delay: 100 });
-  return (
-    <section
-      style={{
-        padding: 'var(--space-32) 0',
-        background: 'var(--off-black)',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
-      aria-label="Call to action"
-    >
-
-
-      <div
-        className="container"
-        style={{ textAlign: 'center', position: 'relative' }}
-        ref={ref}
-      >
-
-
-        <h2
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(2rem, 5vw, 3.5rem)',
-            fontWeight: 300,
-            letterSpacing: '0.04em',
-            lineHeight: 1.2,
-            color: 'var(--white)',
-            marginBottom: '2.5rem',
-            maxWidth: '18ch',
-            marginInline: 'auto',
-          }}
-        >
-          Bring your story to the screen with award-winning vision.
-        </h2>
-
-        <Link
-          to="/contact"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.6rem',
-            fontFamily: 'var(--font-body)',
-            fontSize: 'var(--text-sm)',
-            letterSpacing: '0.14em',
-            textTransform: 'uppercase',
-            color: 'var(--black)',
-            background: 'var(--saffron)',
-            border: '1px solid var(--saffron)',
-            padding: '0.8rem 2.2rem',
-            textDecoration: 'none',
-            transition: 'background 220ms ease, color 220ms ease',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = 'var(--crimson)';
-            e.currentTarget.style.borderColor = 'var(--crimson)';
-            e.currentTarget.style.color = 'var(--white)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = 'var(--saffron)';
-            e.currentTarget.style.borderColor = 'var(--saffron)';
-            e.currentTarget.style.color = 'var(--black)';
-          }}
-        >
-          Get in Touch
-        </Link>
-      </div>
     </section>
   );
 }

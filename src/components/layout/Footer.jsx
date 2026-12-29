@@ -264,54 +264,21 @@ export default function Footer() {
           >
             © <span suppressHydrationWarning>{year}</span> Tapan Vyas. All rights reserved.
           </p>
-          {/* V&M Creations watermark logo */}
           <a
-            href="#"
-            onClick={(e) => e.preventDefault()}
+            href="https://vnm-portfolio.vercel.app/"
+            target="_blank"
+            rel="noopener"
             style={{
               display: 'inline-flex',
-              flexDirection: 'column',
               alignItems: 'center',
-              textDecoration: 'none',
-              lineHeight: 1,
-              opacity: 0.4,
-              transition: 'opacity 300ms ease',
+              gap: '1rem',
+              fontSize: 'var(--text-xs)',
+              letterSpacing: '0.06em',
+              color: 'var(--white-muted)',
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.8'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.4'; }}
-            aria-label="V&M Creations"
           >
-            <span
-              style={{
-                fontFamily: "'Outfit', var(--font-body)",
-                fontSize: '16px',
-                fontWeight: 700,
-                letterSpacing: '4px',
-                color: 'var(--white)',
-                borderBottom: '1px solid var(--teal-light)',
-                paddingBottom: '2px',
-                marginBottom: '3px',
-                display: 'block',
-                transition: 'all 300ms ease',
-              }}
-            >
-              V&amp;M
-            </span>
-            <span
-              style={{
-                fontFamily: "'Outfit', var(--font-body)",
-                fontSize: '6px',
-                textTransform: 'uppercase',
-                letterSpacing: '5px',
-                color: 'var(--teal-light)',
-                marginTop: '2px',
-                display: 'block',
-                textAlign: 'center',
-                transition: 'all 300ms ease',
-              }}
-            >
-              CREATIONS
-            </span>
+            Website by
+            <img src="/vnm-logo.svg" alt="VNM Creations" width="80" height="25" loading="lazy" />
           </a>
         </div>
       </div>

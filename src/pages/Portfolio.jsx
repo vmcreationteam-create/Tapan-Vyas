@@ -175,7 +175,7 @@ export default function Portfolio() {
                     style={{
                         display: 'grid',
                         gridTemplateColumns: 'repeat(3, 1fr)',
-                        gap: '1.5rem',
+                        gap: '2.5rem 1.5rem',
                     }}
                     className="portfolio-grid"
                 >

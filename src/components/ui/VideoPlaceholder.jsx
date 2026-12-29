@@ -1,14 +1,13 @@
 // src/components/ui/VideoPlaceholder.jsx
 // ============================================================
-//  VideoPlaceholder — dark shimmer skeleton for every video
-//  slot. Shows until real media loads or user clicks play.
+//  VideoPlaceholder — a film poster in a fixed-ratio frame.
+//  The whole poster always shows; a blurred copy fills the rest.
 //
 //  Props:
-//    thumbnailUrl {string}   — image to show in the background
-//    title        {string}   — optional label at bottom-left
-//    aspectRatio  {string}   — CSS aspect-ratio, default "16/9"
-//    showPlay     {bool}     — show play button (default true)
-//    category     {string}   — category badge top-right
+//    thumbnailUrl {string}   — poster to show
+//    title        {string}   — alt text
+//    aspectRatio  {string}   — frame ratio, default "16/9"
+//    showPlay     {bool}     — play button on hover (default true)
 //    accentColor  {string}   — CSS color for play ring (default saffron)
 //    className    {string}
 //    style        {object}
@@ -119,7 +118,6 @@ export default function VideoPlaceholder({
   title,
   aspectRatio = '16/9',
   showPlay = true,
-  category,
   accentColor = 'var(--saffron)',
   className = '',
   style: styleProp = {},
@@ -143,17 +141,28 @@ export default function VideoPlaceholder({
         ...styleProp,
       }}
     >
-      {/* ── Background Image — native lazy load ── */}
+      {/* ── Blurred copy behind, whole poster in front ── */}
       {thumbnailUrl && (
-        <LazyImage
-          src={thumbnailUrl}
-          alt={title || 'Video thumbnail'}
-          aspectRatio={aspectRatio}
-          style={{ position: 'absolute', inset: 0 }}
-          imgStyle={imgStyle}
-          eager={eager}
-          sizes={sizes}
-        />
+        <>
+          <LazyImage
+            src={thumbnailUrl}
+            alt=""
+            aspectRatio="auto"
+            style={{ position: 'absolute', inset: 0, height: '100%' }}
+            imgStyle={{ filter: 'blur(24px) brightness(0.8)', transform: 'scale(1.2)' }}
+            eager={eager}
+            sizes={sizes}
+          />
+          <LazyImage
+            src={thumbnailUrl}
+            alt={title ? `${title} poster` : ''}
+            aspectRatio="auto"
+            style={{ position: 'absolute', inset: 0, height: '100%', background: 'none' }}
+            imgStyle={{ objectFit: 'contain', ...imgStyle }}
+            eager={eager}
+            sizes={sizes}
+          />
+        </>
       )}
 
       {/* ── Shimmer sweep (fallback/loading state) ── */}
@@ -169,48 +178,6 @@ export default function VideoPlaceholder({
         />
       )}
 
-      {/* ── Sepia/haldi warm tint overlay ── */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'rgba(200,120,20,0.04)',
-          pointerEvents: 'none',
-        }}
-      />
-
-      {/* ── Subtle rangoli watermark ── */}
-      <svg
-        width="80"
-        height="80"
-        viewBox="0 0 80 80"
-        fill="none"
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          bottom: '12px',
-          right: '12px',
-          opacity: 0.04,
-          pointerEvents: 'none',
-        }}
-      >
-        <circle cx="40" cy="40" r="36" stroke="var(--gold)" strokeWidth="0.6" />
-        <circle cx="40" cy="40" r="24" stroke="var(--gold)" strokeWidth="0.6" />
-        <circle cx="40" cy="40" r="12" stroke="var(--gold)" strokeWidth="0.6" />
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
-          const r = (a * Math.PI) / 180;
-          return (
-            <line
-              key={a}
-              x1={40 + 12 * Math.cos(r)} y1={40 + 12 * Math.sin(r)}
-              x2={40 + 36 * Math.cos(r)} y2={40 + 36 * Math.sin(r)}
-              stroke="var(--gold)"
-              strokeWidth="0.5"
-            />
-          );
-        })}
-      </svg>
-
       {/* ── Hover overlay darken ── */}
       <div
         style={{
@@ -223,29 +190,7 @@ export default function VideoPlaceholder({
         }}
       />
 
-      {/* ── Category badge ── */}
-      {category && (
-        <div
-          style={{
-            position: 'absolute',
-            top: '12px',
-            right: '12px',
-            padding: '3px 10px',
-            background: 'rgba(6,5,10,0.7)',
-            border: '1px solid rgba(232,132,26,0.3)',
-            borderRadius: 'var(--radius-sm)',
-            fontSize: 'var(--text-xs)',
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: '#f5a94e',
-            backdropFilter: 'blur(4px)',
-          }}
-        >
-          {category}
-        </div>
-      )}
-
-      {/* ── Play button (centred) ── */}
+      {/* ── Play button (centred, on hover so it never covers a face) ── */}
       {showPlay && (
         <div
           style={{
@@ -254,43 +199,14 @@ export default function VideoPlaceholder({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            opacity: hovered ? 1 : 0,
+            transition: 'opacity 300ms ease',
           }}
         >
           <PlayButton accent={accentColor} hovered={hovered} />
         </div>
       )}
 
-      {/* ── Title block ── */}
-      {title && (
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            left: 0,
-            right: 0,
-            padding: '2rem 1rem 0.9rem',
-            background: 'linear-gradient(to top, rgba(6,5,10,0.85) 0%, transparent 100%)',
-            transform: hovered ? 'translateY(0)' : 'translateY(6px)',
-            opacity: hovered ? 1 : 0.7,
-            transition: 'transform 300ms var(--ease-circ), opacity 300ms ease',
-          }}
-        >
-          {title && (
-            <p
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'var(--text-md)',
-                fontWeight: 400,
-                letterSpacing: '0.04em',
-                color: '#f7f0e6',
-                lineHeight: 1.2,
-              }}
-            >
-              {title}
-            </p>
-          )}
-        </div>
-      )}
     </div>
   );
 }

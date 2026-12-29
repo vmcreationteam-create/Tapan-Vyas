@@ -4,8 +4,8 @@ import { mkdir, readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import { MEDIA_WIDTHS, mediaSrc, shareImage } from '../src/utils/media.js';
 
-const { reels } = JSON.parse(await readFile('src/data/portfolio.json', 'utf8'));
-const posters = reels.map((r) => r.thumbnailUrl);
+const { reels, projects } = JSON.parse(await readFile('src/data/portfolio.json', 'utf8'));
+const posters = [...new Set([...reels, ...projects].map((r) => r.thumbnailUrl))];
 const photos = [
   '/image.webp',
   '/profile_picture.webp',
