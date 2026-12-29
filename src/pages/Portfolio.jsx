@@ -6,12 +6,13 @@
 //  - All from /data/reels.js
 // ============================================================
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import SectionHeading from '../components/ui/SectionHeading';
 import ReelCard from '../components/reel/ReelCard';
 import { reels, reelCategories } from '../data/reels';
+import { mediaSrc } from '../utils/media';
 
 // ── Filter pill ───────────────────────────────────────────────
 function FilterPill({ label, active, onClick }) {
@@ -55,13 +56,45 @@ function FilterPill({ label, active, onClick }) {
     );
 }
 
-// ── List view: one row per title ──────────────────────────────
+// ── List view: one row per title, poster beside the pointer ───
 function ReelList({ reels }) {
+    const [active, setActive] = useState(null);
+    const posterRef = useRef(null);
+    const pointer = useRef({ x: 0, y: 0 });
+
+    const place = () => {
+        const el = posterRef.current;
+        if (!el) return;
+        const { x, y } = pointer.current;
+        const gap = 28;
+        const left = x + gap + el.offsetWidth > window.innerWidth ? x - gap - el.offsetWidth : x + gap;
+        const top = Math.min(Math.max(y - el.offsetHeight / 2, 90), window.innerHeight - el.offsetHeight - 16);
+        el.style.transform = `translate(${left}px, ${top}px)`;
+    };
+    const point = (x, y) => {
+        pointer.current = { x, y };
+        place();
+    };
+
     return (
-        <ul className="reel-list">
+        <>
+        <ul
+            className="reel-list"
+            onMouseMove={(e) => point(e.clientX, e.clientY)}
+            onMouseLeave={() => setActive(null)}
+            onBlur={() => setActive(null)}
+        >
             {reels.map((reel) => (
                 <li key={reel.slug}>
-                    <Link to={`/portfolio/${reel.slug}`}>
+                    <Link
+                        to={`/portfolio/${reel.slug}`}
+                        onMouseEnter={() => setActive(reel)}
+                        onFocus={(e) => {
+                            const row = e.currentTarget.getBoundingClientRect();
+                            point(row.left + row.width / 2, row.top + row.height / 2);
+                            setActive(reel);
+                        }}
+                    >
                         <span className="reel-list-title">{reel.title}</span>
                         <span>Directed by {reel.credits.director}</span>
                         <span className="reel-list-category">{reel.category}</span>
@@ -70,6 +103,17 @@ function ReelList({ reels }) {
                 </li>
             ))}
         </ul>
+        {active && (
+            <img
+                key={active.slug}
+                ref={posterRef}
+                className="reel-list-poster"
+                src={mediaSrc(active.thumbnailUrl, 480)}
+                alt=""
+                onLoad={place}
+            />
+        )}
+        </>
     );
 }
 
@@ -188,6 +232,22 @@ export default function Portfolio() {
         }
         .pill-group { display: flex; flex-wrap: wrap; gap: 0.6rem; }
         .reel-list { list-style: none; }
+        .reel-list-poster {
+          position: fixed;
+          top: 0;
+          left: 0;
+          z-index: 50;
+          width: auto;
+          height: auto;
+          max-width: 20rem;
+          max-height: min(24rem, 60vh);
+          border-radius: var(--radius-sm);
+          box-shadow: 0 12px 40px rgba(26, 20, 12, 0.35);
+          pointer-events: none;
+          animation: poster-in 200ms ease-out;
+        }
+        @keyframes poster-in { from { opacity: 0; } }
+        @media (hover: none) { .reel-list-poster { display: none; } }
         .reel-list a {
           display: grid;
           grid-template-columns: 2fr 2fr 1fr 4rem;

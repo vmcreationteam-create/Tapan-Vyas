@@ -28,11 +28,11 @@
         "dop": "Tapan Vyas",
         "director": "Nirav Barot",
         "cast": "Malhar Thakar, Monal Gajjar, Manoj Joshi",
-        "production": "A V Productions"
+        "production": "Kore Films"
       },
       "featured": false,
       "trailerDate": "2016-05-15T05:59:25-07:00",
-      "description": "A middle-class young man comes to Ahmedabad with big plans and learns how much the city asks of anyone trying to build a life there."
+      "description": "A middle-class young man sets out to buy a home of his own in Ahmedabad and learns how much the city asks of anyone trying to build a life there."
     },
     {
       "slug": "aum-mangalam-singlem",
@@ -60,9 +60,9 @@
       "videoUrl": "https://www.youtube.com/watch?v=y3qYDPDN5M8",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Dr. Darshan Ashwin Trivedi",
+        "director": "Darshan Ashwin Trivedi",
         "cast": "Raunaq Kamdar, Deeksha Joshi",
-        "production": "Warner Music India"
+        "production": "Rajyogi Productions, Twenty21 Studios"
       },
       "featured": false,
       "trailerDate": "2022-11-30T01:12:06-08:00",
@@ -72,7 +72,7 @@
       "slug": "lagan-laagii-re",
       "title": "Lagan Laagii Re",
       "category": "Feature Film",
-      "year": 2025,
+      "year": 2026,
       "thumbnailUrl": "/assets/lagan laagi re.webp",
       "videoUrl": "https://www.youtube.com/watch?v=Nmmfm_J2Q98",
       "credits": {
@@ -83,7 +83,7 @@
       },
       "featured": false,
       "trailerDate": "2026-01-24T06:24:03-08:00",
-      "description": "A family comedy-drama that reunites Malhar Thakar and Aarohi Patel with director Saandeep Patel after Love Ni Bhavai and Aum Mangalam Singlem."
+      "description": "Two close friends set out to stop a love story before it starts. A romantic comedy that reunites Malhar Thakar and Aarohi Patel with director Saandeep Patel."
     },
     {
       "slug": "mijaaj",
@@ -96,7 +96,7 @@
         "director": "Tapan Vyas",
         "dop": "Tapan Vyas",
         "cast": "Malhar Thakar, Esha Kansara",
-        "production": "Mijaaj Films"
+        "production": "Bhavik Patel Productions"
       },
       "featured": false,
       "trailerDate": "2018-10-26T04:30:01-07:00",
@@ -106,14 +106,14 @@
       "slug": "mauje-dariya",
       "title": "Mauje Dariya",
       "category": "Feature Film",
-      "year": 2024,
+      "year": 2026,
       "thumbnailUrl": "/assets/Mauje dariya.webp",
       "videoUrl": "https://www.youtube.com/watch?v=HAgxfmPB6Ko",
       "credits": {
-        "dop": "Tapan Vyas",
-        "director": "Taksh Shah",
+        "dop": "Tapan Vyas, Vishal Vyas",
+        "director": "Parry Majmudar",
         "cast": "Manav Gohil, Taksh Shah, Hitul Pujara",
-        "production": "Mauj E Dariya Film"
+        "production": "Citizen Sports Management"
       },
       "featured": false,
       "trailerDate": "2025-12-19T23:33:04-08:00",
@@ -123,12 +123,12 @@
       "slug": "vahali",
       "title": "Vahali",
       "category": "Feature Film",
-      "year": 2023,
+      "year": 2025,
       "thumbnailUrl": "/assets/vhali.webp",
       "videoUrl": "https://www.youtube.com/watch?v=5awrU8ejsok",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Manish Saini",
+        "director": "Eventus India Entertainment",
         "cast": "Bhavin Bhanushali, Mazel Vyas, Sachin Parikh",
         "production": "Eventus India Entertainment"
       },
@@ -140,14 +140,14 @@
       "slug": "mara-pappa-superhero",
       "title": "Mara Pappa Superhero",
       "category": "Feature Film",
-      "year": 2021,
+      "year": 2024,
       "thumbnailUrl": "/assets/mara pappa superhero.webp",
       "videoUrl": "",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Dr. Darshan Ashwin Trivedi",
+        "director": "Darshan Ashwin Trivedi",
         "cast": "Shraddha Dangar, Abhinay Banker",
-        "production": "Motion Mingle Gujarati"
+        "production": "Saiffron Entertainment"
       },
       "featured": false,
       "description": "Little Kanku is certain that her father is a superhero. A tender story about a daughter, her parents and the faith a child places in them."
@@ -173,13 +173,13 @@
       "slug": "happily-never-after",
       "title": "Happily Never After",
       "category": "Web Series",
-      "year": 2022,
+      "year": 2021,
       "thumbnailUrl": "/assets/happily never after web series.webp",
       "videoUrl": "https://www.youtube.com/watch?v=7u8vcEDhDnc",
       "credits": {
         "dop": "Tapan Vyas",
         "director": "Saandeep Patel",
-        "cast": "Hitu Kanodia, Mona Kanodia, Netri Trivedi",
+        "cast": "Hitu Kanodia, Mona Thiba Kanodia, Netri Trivedi",
         "production": "Akshar Communications"
       },
       "featured": false,
@@ -190,12 +190,12 @@
       "slug": "poori-paani",
       "title": "Poori Paani",
       "category": "Web Series",
-      "year": 2022,
+      "year": 2021,
       "thumbnailUrl": "/assets/poori paani web series.webp",
       "videoUrl": "https://www.youtube.com/watch?v=4wjgqo4ivlk",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Bhaumik Sampat",
+        "director": "Vaibhav Kerlekar",
         "cast": "Jhinal Belani, Bhaumik Sampat",
         "production": "Shemaroo Gujarati"
       },
@@ -212,9 +212,9 @@
       "videoUrl": "https://www.youtube.com/watch?v=Vh0JXkismhk",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Pratik Gandhi",
+        "director": "Pratik Kothari",
         "cast": "Mayur Chauhan, Hemang Shah",
-        "production": "OHO Gujarati"
+        "production": "CineMan Productions"
       },
       "featured": false,
       "trailerDate": "2021-06-16T00:25:40-07:00",
@@ -224,12 +224,12 @@
       "slug": "tikkhi-mitthi-life",
       "title": "Tikkhi Mitthi Life",
       "category": "Web Series",
-      "year": 2022,
+      "year": 2020,
       "thumbnailUrl": "/assets/tikhi mithi life web series.webp",
       "videoUrl": "https://www.youtube.com/watch?v=hqUyufgGKXU",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Bhaumik Sampat",
+        "director": "Vaibhav Kerlekar",
         "cast": "Muni Jha, Bhaumik Sampat, Jhinal Belani",
         "production": "Shemaroo Gujarati"
       },
@@ -246,13 +246,13 @@
       "videoUrl": "https://www.youtube.com/watch?v=QtyT2YdWjaw",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Shounak Vyas",
+        "director": "Vikram Panchal, Shounak Vyas",
         "cast": "Shounak Vyas, Alisha Prajapati",
         "production": "Parth Tank Productions"
       },
       "featured": false,
       "trailerDate": "2019-08-09T00:09:23-07:00",
-      "description": "A drama about a teacher, his students and the pressures the education system places on all of them."
+      "description": "A teacher enters a reality television contest to find the best in the profession. A drama about a teacher, his students and the education system around them."
     },
     {
       "slug": "chasani",
@@ -262,10 +262,10 @@
       "thumbnailUrl": "/assets/chasani.webp",
       "videoUrl": "https://www.youtube.com/watch?v=AtwXbRtG8NI",
       "credits": {
-        "dop": "Tapan Vyas",
-        "director": "Abhinn-Kshama",
+        "dop": "Tapan Vyas, Mahesh Rajan",
+        "director": "Abhinn Sharma, Manthan Purohit",
         "cast": "Manoj Joshi, Divyang Thakkar, Sejal Shah",
-        "production": "Shukul Showbiz"
+        "production": "Sagar Productions, Sagar S Sharma Production, Shukul Showbiz"
       },
       "featured": false,
       "trailerDate": "2019-06-21T03:00:36-07:00",
@@ -275,14 +275,14 @@
       "slug": "baromas",
       "title": "Baromas",
       "category": "Feature Film",
-      "year": 2012,
+      "year": 2013,
       "thumbnailUrl": "/assets/baromas.webp",
       "videoUrl": "https://www.youtube.com/watch?v=-ZlF00lyTDs",
       "credits": {
-        "dop": "Tapan Vyas",
+        "dop": "Tapan Vyas, Somak Mukherjee, Saurabh Vishwakarma",
         "director": "Dhiraj Meshram",
         "cast": "Benjamin Gilani, Seema Biswas",
-        "production": "Palla Films"
+        "production": "Filmitch Productions"
       },
       "featured": false,
       "trailerDate": "2012-07-15T23:03:44-07:00",
@@ -299,7 +299,7 @@
         "dop": "Tapan Vyas",
         "director": "Sagar S Sharma",
         "cast": "Arya Babbar, Minissha Lamba",
-        "production": "The Theatre Army Films"
+        "production": "HB Productions"
       },
       "featured": false,
       "trailerDate": "2013-09-19T06:15:48-07:00",
@@ -317,7 +317,7 @@
         "dop": "Tapan Vyas",
         "director": "Rajesh Shera",
         "cast": "Tom Alter",
-        "production": "Rajesh Shera Productions"
+        "production": "Raj Shera Productions, AMX Filmworks"
       },
       "featured": false,
       "trailerDate": "2009-05-20T09:55:05-07:00",
@@ -334,7 +334,7 @@
         "dop": "Tapan Vyas",
         "director": "Sagar S Sharma",
         "cast": "Yuvraj Hans, Harish Verma",
-        "production": "Diy Entertainment"
+        "production": "DIY Entertainment, Speed Records"
       },
       "featured": false,
       "trailerDate": "2012-09-18T08:33:49-07:00",
@@ -344,7 +344,7 @@
       "slug": "vaat-vaat-ma-adla-badli",
       "title": "Vaat Vaat Ma Adla Badli",
       "category": "Web Series",
-      "year": 2022,
+      "year": 2024,
       "thumbnailUrl": "/assets/Vaat vaat ma adla badli.webp",
       "videoUrl": "https://www.youtube.com/watch?v=n4VlTvZcGdE",
       "credits": {
@@ -355,24 +355,24 @@
       },
       "featured": false,
       "trailerDate": "2024-02-12T21:37:16-08:00",
-      "description": "Anand and Khushi’s families meet to discuss a match and end up in a quarrel. Now Anand has to win her over, and her family too."
+      "description": "Anand and Khushi fall in love and marry without their parents’ approval. Now two very different families have to find a way to live with it."
     },
     {
       "slug": "medal",
       "title": "Medal",
       "category": "Feature Film",
-      "year": 2023,
+      "year": 2022,
       "thumbnailUrl": "/assets/medal.webp",
       "videoUrl": "https://www.youtube.com/watch?v=3QPPs2F3y7s",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Dhaval Jinesh Shukal",
+        "director": "Dhaval Jitesh Shukal",
         "cast": "Jayesh More, Kinjal Rajpriya",
-        "production": "Dhaval Jinesh Shukal"
+        "production": "Navkar Production"
       },
       "featured": false,
       "trailerDate": "2025-08-11T03:25:49-07:00",
-      "description": "A PT teacher with a temper and trouble holding down a job ends up teaching English. A sports drama about hard work, students and what a medal is worth."
+      "description": "A teacher turns down a private-school job for a government school and prepares his students for a state sports competition."
     },
     {
       "slug": "matsyavedh",
@@ -383,13 +383,13 @@
       "videoUrl": "https://www.youtube.com/watch?v=u6UEdSATkEk",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Krutarth Bhatt",
-        "cast": "RJ Devki, Manav Gohil",
-        "production": "Shemaroo Gujarati"
+        "director": "Nirav Barot",
+        "cast": "RJ Devaki, Manav Gohil",
+        "production": "Bankai Films"
       },
       "featured": false,
       "trailerDate": "2022-09-28T04:57:54-07:00",
-      "description": "A therapist guides her patient towards planning the perfect murder. A psychological crime thriller starring RJ Devki and Manav Gohil."
+      "description": "A therapist guides her patient towards planning the perfect murder. A psychological crime thriller starring RJ Devaki and Manav Gohil."
     },
     {
       "slug": "vitthal-teedi",
@@ -402,7 +402,7 @@
         "dop": "Tapan Vyas",
         "director": "Abhishek Jain",
         "cast": "Pratik Gandhi",
-        "production": "OHO Gujarati"
+        "production": "CineMan Productions"
       },
       "featured": false,
       "trailerDate": "2026-04-09T21:00:09-07:00",
@@ -417,9 +417,9 @@
       "videoUrl": "https://www.youtube.com/watch?v=SndmYECnuys",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Abhinn-Kshama",
+        "director": "Abhinn Sharma, Manthan Purohit",
         "cast": "Raunaq Kamdar, Manasi Parekh",
-        "production": "Abhinn-Kshama Films"
+        "production": "Janvi Productions"
       },
       "featured": false,
       "trailerDate": "2024-01-02T22:30:11-08:00",
@@ -436,7 +436,7 @@
         "director": "Tapan Vyas",
         "dop": "Tapan Vyas",
         "cast": "Janki Bodiwala, Revanta Sarabhai, Jayesh More",
-        "production": "O Taareee Productions"
+        "production": "Mark Entertainment"
       },
       "featured": false,
       "trailerDate": "2016-10-28T09:29:05-07:00",
@@ -452,8 +452,8 @@
       "credits": {
         "director": "Tapan Vyas",
         "dop": "Tapan Vyas",
-        "cast": "Revanta Sarabhai, Tillana Desai",
-        "production": "Paaghadi Films"
+        "cast": "Revanta Sarabhai, Tilana Desai",
+        "production": "Tachyon Films"
       },
       "featured": false,
       "trailerDate": "2018-06-17T05:14:01-07:00",
@@ -474,7 +474,7 @@
       },
       "featured": false,
       "trailerDate": "2024-02-12T21:37:16-08:00",
-      "description": "Malhar Thakar and Puja Joshi return for the third season of the Gujarati romantic comedy series."
+      "description": "Malhar Thakar and Puja Joshi return in the Gujarati romantic comedy series."
     }
   ],
   "projects": [
@@ -482,7 +482,6 @@
       "slug": "ittaa-kittaa",
       "title": "Ittaa Kittaa",
       "subtitle": "Feature Film",
-      "year": 2024,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/itta kitta 1.webp",
       "videoUrl": "https://www.youtube.com/watch?v=SndmYECnuys",
@@ -492,7 +491,6 @@
       "slug": "lakiro",
       "title": "Lakiro",
       "subtitle": "Feature Film",
-      "year": 2023,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/Lakiro.webp",
       "videoUrl": "https://www.youtube.com/watch?v=y3qYDPDN5M8",
@@ -502,7 +500,6 @@
       "slug": "vitthal-teedi",
       "title": "Vitthal Teedi",
       "subtitle": "Web Series",
-      "year": 2021,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/vitthal teedi web series.webp",
       "videoUrl": "https://www.youtube.com/watch?v=3m-fYrJIjqg",
@@ -512,7 +509,6 @@
       "slug": "thai-jashe",
       "title": "Thai Jashe!",
       "subtitle": "Feature Film",
-      "year": 2016,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/thai jashe.webp",
       "videoUrl": "https://www.youtube.com/watch?v=aev_Nu7vqhI",
@@ -522,7 +518,6 @@
       "slug": "lagan-laagii-re",
       "title": "Lagan Laagii Re",
       "subtitle": "Feature Film",
-      "year": 2025,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/lagan laagi re.webp",
       "videoUrl": "https://www.youtube.com/watch?v=Nmmfm_J2Q98",
@@ -532,7 +527,6 @@
       "slug": "aum-mangalam-singlem",
       "title": "Aum Mangalam Singlem",
       "subtitle": "Feature Film",
-      "year": 2022,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/aum manglam singlam.webp",
       "videoUrl": "https://www.youtube.com/watch?v=vtR0Uxxox04",
@@ -542,7 +536,6 @@
       "slug": "love-ni-bhavai",
       "title": "Love Ni Bhavai",
       "subtitle": "Feature Film",
-      "year": 2017,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/love ni bhavai.webp",
       "videoUrl": "https://www.youtube.com/watch?v=OlsM8Nwb6nA",
@@ -552,7 +545,6 @@
       "slug": "matsyavedh",
       "title": "Matsyavedh",
       "subtitle": "Web Series",
-      "year": 2022,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/matsyavedh web series .webp",
       "videoUrl": "https://www.youtube.com/watch?v=u6UEdSATkEk",

@@ -107,9 +107,10 @@ function filmSchema(reel, description) {
     description: reel.description,
     url: `${SITE_URL}/portfolio/${reel.slug}`,
     image: absolute(reel.thumbnailUrl),
-    director: people(credits.director),
+    // Vahali credits its production company as director; schema.org wants a Person.
+    ...(credits.director !== credits.production && { director: people(credits.director) }),
     actor: people(credits.cast),
-    productionCompany: { '@type': 'Organization', name: credits.production },
+    productionCompany: credits.production.split(', ').map((name) => ({ '@type': 'Organization', name })),
     contributor: { '@type': 'Role', roleName: 'Director of Photography', contributor: { '@id': PERSON_ID } },
     ...(videoId &&
       reel.trailerDate && {
@@ -150,7 +151,7 @@ export function getSeo(pathname) {
   const reel = path.startsWith('/portfolio/') && getReelBySlug(path.slice('/portfolio/'.length));
   if (!reel) return NOT_FOUND;
 
-  const description = `${reel.title} (${reel.year}), a ${reel.category.toLowerCase()} shot by Tapan Vyas as Director of Photography. Directed by ${reel.credits.director}, starring ${reel.credits.cast}.`;
+  const description = `${reel.title} (${reel.year}), a ${reel.category.toLowerCase()} with cinematography by Tapan Vyas. Directed by ${reel.credits.director}, starring ${reel.credits.cast}.`;
   return {
     title: `${reel.title} (${reel.year}) | Tapan Vyas — Director of Photography`,
     description,
