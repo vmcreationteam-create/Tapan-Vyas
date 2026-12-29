@@ -5,7 +5,7 @@
 // ============================================================
 
 import React from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { Instagram, Youtube, Linkedin, Film, Facebook } from 'lucide-react';
 import { socialLinks, contactInfo } from '../../data/socialLinks';
 import { askAgain } from '../../utils/analytics';
@@ -265,23 +265,19 @@ export default function Footer() {
           >
             © <span suppressHydrationWarning>{year}</span> Tapan Vyas. All rights reserved.
           </p>
-          <div className="footer-legal">
-            <Link to="/privacy">Privacy</Link>
-            <button type="button" onClick={askAgain}>Cookie settings</button>
-            <style>{`
-              .footer-legal { display: flex; gap: 1.5rem; }
-              .footer-legal > :not(style) {
-                padding: 0.6rem 0;
-                background: none;
-                border: 0;
-                font-family: var(--font-body);
-                font-size: var(--text-xs);
-                letter-spacing: 0.06em;
-                color: var(--white-muted);
-              }
-              .footer-legal > :hover { color: var(--saffron); }
-            `}</style>
-          </div>
+          <button type="button" className="cookie-settings" onClick={askAgain}>Cookie settings</button>
+          <style>{`
+            .cookie-settings {
+              padding: 0.6rem 0;
+              background: none;
+              border: 0;
+              font-family: var(--font-body);
+              font-size: var(--text-xs);
+              letter-spacing: 0.06em;
+              color: var(--white-muted);
+            }
+            .cookie-settings:hover { color: var(--saffron); }
+          `}</style>
           <a
             href="https://vnm-portfolio.vercel.app/"
             target="_blank"

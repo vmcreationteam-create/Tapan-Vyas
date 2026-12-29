@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { setChoice, startAnalytics, useIsAsking } from '../../utils/analytics';
 
 export default function ConsentBar() {
@@ -19,9 +18,7 @@ export default function ConsentBar() {
 
   return (
     <section className="consent" aria-label="Cookie choice">
-      <p>
-        May we use cookies to count visits to this site? <Link to="/privacy">Privacy</Link>
-      </p>
+      <p>May we use Google Analytics cookies to count visits to this site?</p>
       <div className="consent-buttons">
         <button type="button" onClick={() => setChoice('declined')}>Decline</button>
         <button type="button" onClick={() => setChoice('accepted')}>Accept</button>
@@ -48,7 +45,6 @@ export default function ConsentBar() {
           animation: consent-in 0.5s 0.6s ease-out backwards;
         }
         .consent p { flex: 1 1 14rem; font-size: var(--text-sm); line-height: 1.5; color: var(--white); }
-        .consent a { color: var(--saffron); text-decoration: underline; text-underline-offset: 3px; }
         .consent-buttons { display: flex; gap: 0.6rem; }
         .consent button {
           min-height: 44px;

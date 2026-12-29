@@ -27,7 +27,6 @@ const ReelPage  = lazy(() => import('./pages/ReelPage'));
 const About     = lazy(() => import('./pages/About'));
 const Services  = lazy(() => import('./pages/Services'));
 const Contact   = lazy(() => import('./pages/Contact'));
-const Privacy   = lazy(() => import('./pages/Privacy'));
 
 
 // ── Page Fallback ────────────────────────────────────────────
@@ -128,17 +127,6 @@ function AnimatedRoutes() {
             <PageTransition>
               <Suspense fallback={<PageFallback />}>
                 <Contact />
-              </Suspense>
-            </PageTransition>
-          }
-        />
-
-        <Route
-          path="/privacy"
-          element={
-            <PageTransition>
-              <Suspense fallback={<PageFallback />}>
-                <Privacy />
               </Suspense>
             </PageTransition>
           }
