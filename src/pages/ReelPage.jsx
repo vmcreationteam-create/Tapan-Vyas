@@ -10,11 +10,12 @@
 // ============================================================
 
 import React, { useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Play } from 'lucide-react';
 
 import { getReelBySlug, getAdjacentReels } from '../data/reels';
+import NotFound from './NotFound';
 import useScrollReveal from '../hooks/useScrollReveal';
 
 import YouTubeEmbed from '../components/ui/YouTubeEmbed';
@@ -390,53 +391,13 @@ function AdjacentCard({ reel: adjReel, direction }) {
 // ── Page ─────────────────────────────────────────────────────
 export default function ReelPage() {
   const { slug }           = useParams();
-  const navigate           = useNavigate();
   const reel               = getReelBySlug(slug);
 
   const { prev, next }     = reel ? getAdjacentReels(slug) : {};
   const infoRef            = useScrollReveal({ delay: 0 });
 
   // 404 state
-  if (!reel) {
-    return (
-      <div
-        style={{
-          minHeight: '100dvh',
-          paddingTop: '6rem',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '1.5rem',
-          background: 'var(--black)',
-        }}
-      >
-
-        <h1
-          style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-3xl)', color: 'var(--white)' }}
-        >
-          Project not found.
-        </h1>
-        <button
-          onClick={() => navigate('/portfolio')}
-          style={{
-            fontFamily: 'var(--font-body)',
-            fontSize: 'var(--text-sm)',
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: 'var(--saffron-light)',
-            background: 'none',
-            border: 'none',
-            borderBottom: '1px solid var(--saffron)',
-            paddingBottom: '2px',
-            cursor: 'none',
-          }}
-        >
-          Back to Portfolio
-        </button>
-      </div>
-    );
-  }
+  if (!reel) return <NotFound />;
 
   // Pick accent by category
   const ACCENT_MAP = {
