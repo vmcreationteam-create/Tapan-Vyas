@@ -42,7 +42,8 @@ A professional portfolio website for cinematographer Tapan Vyas, showcasing his 
 In the project directory, you can run:
 
 - `npm run dev`: Starts the development server.
-- `npm run build`: Builds the app for production to the `dist` folder.
+- `npm run build`: Builds the app, then prerenders every route to static HTML in `dist` and writes `404.html` and `sitemap.xml`.
+- `npm run images`: Resizes the originals in `public/assets` into `public/media`. Run it after adding a poster, and commit the result.
 - `npm run preview`: Locally preview the production build.
 - `npm run lint`: Runs ESLint to catch code issues.
 - `npm run deploy`: Deploys the application to GitHub Pages (uses the `gh-pages` branch).
@@ -67,9 +68,8 @@ cinematographer/
     │   ├── layout/           # Structural page components
     │   │   ├── Navbar.jsx    # Top navigation bar
     │   │   ├── Footer.jsx    # Bottom page footer
-    │   │   ├── LoadingScreen.jsx # App loading overlay
+    │   │   ├── SeoHead.jsx   # Updates title, meta and JSON-LD on navigation
     │   │   ├── PageTransition.jsx # Framer Motion route transition wrapper
-    │   │   ├── ScrollToTop.jsx # Utility to scroll to top on route change
     │   │   └── SmoothScrollProvider.jsx # Lenis wrapper for smooth scrolling
     │   │
     │   ├── sections/         # Complex page sections
@@ -121,7 +121,9 @@ cinematographer/
 - **Component Hierarchy**: The app follows a clear separation between `pages` (route level components), `components/layout` (globals like Navbar/Footer), `components/sections` (large chunks of pages), and `components/ui` (small reusable parts).
 - **Styling**: Relies heavily on Tailwind CSS for utility classes. Custom themes or global overrides are placed in `src/styles/globals.css`. Class merging is handled via `src/utils/cn.js` (typically using `clsx` and `tailwind-merge`).
 - **Animations**: Driven by `framer-motion` for page transitions/interactions and `gsap` (with `ScrollTrigger`) for complex scroll-linked animations. These logic blocks often reside in custom hooks inside `src/hooks`.
-- **Data Layer**: Content is largely static and sourced from files in `src/data`. Adding a new portfolio item simply requires modifying `portfolio.json`.
+- **Data Layer**: Content is largely static and sourced from files in `src/data`. To add a project, add its poster to `public/assets`, add an entry to `portfolio.json`, and run `npm run images`. Its page, metadata and sitemap entry follow from the data.
+- **SEO**: `src/data/seo.js` is the only source for the site URL, titles, descriptions and structured data.
+- **Intro**: The aperture intro is plain CSS in `index.html`. It plays once per session, on the home page only.
 - **Performance**: Heavy media elements utilize `lazyImage.jsx` and `VideoPlaceholder.jsx` to ensure fast initial loads.
 
 ## License

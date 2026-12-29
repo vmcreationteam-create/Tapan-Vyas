@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tapanvyas.com/sitemap.xml
+Sitemap: https://www.tapanvyas.com/sitemap.xml

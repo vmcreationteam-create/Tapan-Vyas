@@ -14,7 +14,6 @@ import { Link } from 'react-router-dom';
 import SectionHeading from '../components/ui/SectionHeading';
 import LazyImage from '../utils/lazyImage';
 import useScrollReveal from '../hooks/useScrollReveal';
-import { useTitle } from '../hooks/useTitle';
 import { socialLinks } from '../data/socialLinks';
 
 
@@ -34,6 +33,8 @@ function Portrait() {
         src="/profile_picture.webp"
         alt="Tapan Vyas, Cinematographer"
         aspectRatio="3/4"
+        sizes="(max-width: 768px) 90vw, 480px"
+        eager
         haldi
         style={{ borderRadius: '2px' }}
       />
@@ -134,7 +135,7 @@ function BioSection() {
           lineHeight: 1.85,
         }}
       >
-        Trained in cinematography at Film and Television Institute of India, Pune, and graduated in Chemical Engineering, I carry both the poetry of images and the precision of science. Over 20+ years, done 35+ feature films and 100+ business films.
+        Trained in cinematography at Film and Television Institute of India, Pune, and graduated in Chemical Engineering, I carry both the poetry of images and the precision of science. In more than 20 years, I have worked on 35+ feature films and 100+ business films.
       </p>
 
       <p
@@ -267,19 +268,16 @@ function ShowreelSection() {
                 borderRadius: '4px',
               }}
             >
-              <iframe
-                src="https://player.vimeo.com/video/1193650792?title=0&byline=0&portrait=0&dnt=1"
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: '100%',
-                  height: '100%',
-                }}
-                frameBorder="0"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-              ></iframe>
+              <video
+                className="native-cursor"
+                src="/media/showreel.mp4"
+                poster="/media/showreel-poster.webp"
+                controls
+                playsInline
+                preload="none"
+                aria-label="Tapan Vyas showreel"
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', background: '#000' }}
+              />
             </div>
           </div>
         </div>
@@ -303,12 +301,6 @@ function ShowreelSection() {
 
 // ── Page ─────────────────────────────────────────────────────
 export default function About() {
-  useTitle('About Tapan Vyas | Cinematographer & FTII Pune Alumnus', {
-    description:
-      'Tapan Vyas trained in cinematography at the Film and Television Institute of India (FTII), Pune. Over 20+ years he has shot 35+ feature films and 100+ business films, blending technical precision with visual storytelling.',
-  });
-  useScrollReveal();
-
   return (
     <div
       style={{

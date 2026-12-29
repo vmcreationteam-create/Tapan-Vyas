@@ -13,7 +13,9 @@
         "cast": "Malhar Thakar, Pratik Gandhi, Aarohi Patel",
         "production": "Akshar Communications"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2017-10-17T04:15:38-07:00",
+      "description": "Antara, a popular radio jockey in Ahmedabad, has no faith in love. Then two very different men enter her life: a dependable entrepreneur and a hopeless romantic."
     },
     {
       "slug": "thai-jashe",
@@ -26,9 +28,11 @@
         "dop": "Tapan Vyas",
         "director": "Nirav Barot",
         "cast": "Malhar Thakar, Monal Gajjar, Manoj Joshi",
-        "production": "A V Productions"
+        "production": "Kore Films"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2016-05-15T05:59:25-07:00",
+      "description": "A middle-class young man sets out to buy a home of his own in Ahmedabad and learns how much the city asks of anyone trying to build a life there."
     },
     {
       "slug": "aum-mangalam-singlem",
@@ -43,7 +47,9 @@
         "cast": "Malhar Thakar, Aarohi Patel",
         "production": "Akshar Communications"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2022-10-13T23:50:29-07:00",
+      "description": "Childhood sweethearts are ready to marry, but first they want to know what being single feels like. They draw up a bucket list and set out to find out."
     },
     {
       "slug": "lakiro",
@@ -54,26 +60,30 @@
       "videoUrl": "https://www.youtube.com/watch?v=y3qYDPDN5M8",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Dr. Darshan Ashwin Trivedi",
+        "director": "Darshan Ashwin Trivedi",
         "cast": "Raunaq Kamdar, Deeksha Joshi",
-        "production": "Warner Music India"
+        "production": "Rajyogi Productions, Twenty21 Studios"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2022-11-30T01:12:06-08:00",
+      "description": "Richa and Hrishi meet as students in Pune and marry. As careers and expectations pull at them, the couple must decide whether their relationship can be repaired."
     },
     {
       "slug": "lagan-laagii-re",
       "title": "Lagan Laagii Re",
       "category": "Feature Film",
-      "year": 2025,
+      "year": 2026,
       "thumbnailUrl": "/assets/lagan laagi re.webp",
       "videoUrl": "https://www.youtube.com/watch?v=Nmmfm_J2Q98",
       "credits": {
         "dop": "Tapan Vyas",
         "director": "Saandeep Patel",
         "cast": "Malhar Thakar, Aarohi Patel",
-        "production": "Zen Music"
+        "production": "Coconut Motion Pictures, Akshar Communications"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2026-01-24T06:24:03-08:00",
+      "description": "Two close friends set out to stop a love story before it starts. A romantic comedy that reunites Malhar Thakar and Aarohi Patel with director Saandeep Patel."
     },
     {
       "slug": "mijaaj",
@@ -86,54 +96,62 @@
         "director": "Tapan Vyas",
         "dop": "Tapan Vyas",
         "cast": "Malhar Thakar, Esha Kansara",
-        "production": "Mijaaj Films"
+        "production": "Bhavik Patel Productions"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2018-10-26T04:30:01-07:00",
+      "description": "Three young people are drawn into the fight over India Lodge, a heritage property owned by an elderly woman. An action drama directed and shot by Tapan Vyas."
     },
     {
       "slug": "mauje-dariya",
       "title": "Mauje Dariya",
       "category": "Feature Film",
-      "year": 2024,
+      "year": 2026,
       "thumbnailUrl": "/assets/Mauje dariya.webp",
       "videoUrl": "https://www.youtube.com/watch?v=HAgxfmPB6Ko",
       "credits": {
-        "dop": "Tapan Vyas",
-        "director": "Taksh Shah",
+        "dop": "Tapan Vyas, Vishal Vyas",
+        "director": "Parry Majmudar",
         "cast": "Manav Gohil, Taksh Shah, Hitul Pujara",
-        "production": "Mauj E Dariya Film"
+        "production": "Citizen Sports Management"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2025-12-19T23:33:04-08:00",
+      "description": "A delivery boy agrees to one illegal run to pay for his father’s surgery. At a wealthy client’s party, a gunshot and a wave of lost memories uncover a murder plot."
     },
     {
       "slug": "vahali",
       "title": "Vahali",
       "category": "Feature Film",
-      "year": 2023,
+      "year": 2025,
       "thumbnailUrl": "/assets/vhali.webp",
       "videoUrl": "https://www.youtube.com/watch?v=5awrU8ejsok",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Manish Saini",
+        "director": "Eventus India Entertainment",
+        "writer": "Gaurav Naik",
         "cast": "Bhavin Bhanushali, Mazel Vyas, Sachin Parikh",
         "production": "Eventus India Entertainment"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2025-06-27T07:09:15-07:00",
+      "description": "Priya, a spirited young woman from a traditional home, falls for a man who deceives her. The story turns on her bond with the father who helps her find her way back."
     },
     {
       "slug": "mara-pappa-superhero",
       "title": "Mara Pappa Superhero",
       "category": "Feature Film",
-      "year": 2021,
+      "year": 2024,
       "thumbnailUrl": "/assets/mara pappa superhero.webp",
-      "videoUrl": "https://www.youtube.com/watch?v=zsytTRvcjVo",
+      "videoUrl": "",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Dr. Darshan Ashwin Trivedi",
+        "director": "Darshan Ashwin Trivedi",
         "cast": "Shraddha Dangar, Abhinay Banker",
-        "production": "Motion Mingle Gujarati"
+        "production": "Saiffron Entertainment"
       },
-      "featured": false
+      "featured": false,
+      "description": "Little Kanku is certain that her father is a superhero. A tender story about a daughter, her parents and the faith a child places in them."
     },
     {
       "slug": "bhagwan-bachave",
@@ -148,37 +166,43 @@
         "cast": "Jhinal Belani, Muni Jha",
         "production": "Valmiki Pictures"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2022-11-18T08:09:50-08:00",
+      "description": "Three middle-class friends receive astonishing news about their money. The thrill fades quickly as debts, recovery agents and hard choices close in."
     },
     {
       "slug": "happily-never-after",
       "title": "Happily Never After",
       "category": "Web Series",
-      "year": 2022,
+      "year": 2021,
       "thumbnailUrl": "/assets/happily never after web series.webp",
       "videoUrl": "https://www.youtube.com/watch?v=7u8vcEDhDnc",
       "credits": {
         "dop": "Tapan Vyas",
         "director": "Saandeep Patel",
-        "cast": "Hitu Kanodia, Mona Kanodia, Netri Trivedi",
-        "production": "Akshar Communications"
+        "cast": "Hitu Kanodia, Mona Thiba Kanodia, Netri Trivedi",
+        "platform": "OHO Gujarati"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2021-11-01T09:17:47-07:00",
+      "description": "A couple has decided to divorce, but fate keeps getting in the way. A light Gujarati series about a separation that refuses to go to plan."
     },
     {
       "slug": "poori-paani",
       "title": "Poori Paani",
       "category": "Web Series",
-      "year": 2022,
+      "year": 2021,
       "thumbnailUrl": "/assets/poori paani web series.webp",
       "videoUrl": "https://www.youtube.com/watch?v=4wjgqo4ivlk",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Bhaumik Sampat",
+        "director": "Vaibhav Kerlekar",
         "cast": "Jhinal Belani, Bhaumik Sampat",
-        "production": "Shemaroo Gujarati"
+        "platform": "ShemarooMe"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2021-09-12T22:30:01-07:00",
+      "description": "Manan and Mansi were teenage sweethearts. They meet again when their families arrange a match, in a series about the ties inside a Gujarati household."
     },
     {
       "slug": "cutting",
@@ -189,26 +213,30 @@
       "videoUrl": "https://www.youtube.com/watch?v=Vh0JXkismhk",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Pratik Gandhi",
+        "director": "Pratik Kothari",
         "cast": "Mayur Chauhan, Hemang Shah",
-        "production": "OHO Gujarati"
+        "production": "CineMan Productions"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2021-06-16T00:25:40-07:00",
+      "description": "Two hairstylists run a men’s salon in Gujarat, where every customer brings a story. A comedy built on the conversations that happen in the barber’s chair."
     },
     {
       "slug": "tikkhi-mitthi-life",
       "title": "Tikkhi Mitthi Life",
       "category": "Web Series",
-      "year": 2022,
+      "year": 2020,
       "thumbnailUrl": "/assets/tikhi mithi life web series.webp",
       "videoUrl": "https://www.youtube.com/watch?v=hqUyufgGKXU",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Bhaumik Sampat",
+        "director": "Vaibhav Kerlekar",
         "cast": "Muni Jha, Bhaumik Sampat, Jhinal Belani",
-        "production": "Shemaroo Gujarati"
+        "platform": "ShemarooMe"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2023-12-04T05:30:28-08:00",
+      "description": "A disciplined father and the son who never quite pleases him are pushed into spending time together. A slice-of-life comedy about the Patel family."
     },
     {
       "slug": "teacher-of-the-year",
@@ -219,11 +247,13 @@
       "videoUrl": "https://www.youtube.com/watch?v=QtyT2YdWjaw",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Shounak Vyas",
+        "director": "Vikram Panchal, Shounak Vyas",
         "cast": "Shounak Vyas, Alisha Prajapati",
         "production": "Parth Tank Productions"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2019-08-09T00:09:23-07:00",
+      "description": "A teacher enters a reality television contest to find the best in the profession. A drama about a teacher, his students and the education system around them."
     },
     {
       "slug": "chasani",
@@ -233,27 +263,31 @@
       "thumbnailUrl": "/assets/chasani.webp",
       "videoUrl": "https://www.youtube.com/watch?v=AtwXbRtG8NI",
       "credits": {
-        "dop": "Tapan Vyas",
-        "director": "Abhinn-Kshama",
+        "dop": "Tapan Vyas, Mahesh Rajan",
+        "director": "Abhinn Sharma, Manthan Purohit",
         "cast": "Manoj Joshi, Divyang Thakkar, Sejal Shah",
-        "production": "Shukul Showbiz"
+        "production": "Sagar Productions, Sagar S Sharma Production, Shukul Showbiz"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2019-06-21T03:00:36-07:00",
+      "description": "A chance meeting gives two people an unexpected opportunity to discover love. A warm Gujarati family romance led by Manoj Joshi and Divyang Thakkar."
     },
     {
       "slug": "baromas",
       "title": "Baromas",
       "category": "Feature Film",
-      "year": 2012,
+      "year": 2013,
       "thumbnailUrl": "/assets/baromas.webp",
       "videoUrl": "https://www.youtube.com/watch?v=-ZlF00lyTDs",
       "credits": {
-        "dop": "Tapan Vyas",
+        "dop": "Tapan Vyas, Somak Mukherjee, Saurabh Vishwakarma",
         "director": "Dhiraj Meshram",
         "cast": "Benjamin Gilani, Seema Biswas",
-        "production": "Palla Films"
+        "production": "Filmitch Productions"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2012-07-15T23:03:44-07:00",
+      "description": "Two brothers in a Vidarbha farming family answer the agrarian crisis in opposite ways. Adapted from Sadanand Deshmukh’s Sahitya Akademi Award-winning Marathi novel."
     },
     {
       "slug": "heer-and-hero",
@@ -266,9 +300,12 @@
         "dop": "Tapan Vyas",
         "director": "Sagar S Sharma",
         "cast": "Arya Babbar, Minissha Lamba",
-        "production": "The Theatre Army Films"
+        "production": "HB Productions"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2013-09-19T06:15:48-07:00",
+      "embeddable": false,
+      "description": "A Punjabi romantic comedy in which several suitors compete for the same woman, starring Arya Babbar and Minissha Lamba."
     },
     {
       "slug": "ocean-of-an-old-man",
@@ -281,9 +318,11 @@
         "dop": "Tapan Vyas",
         "director": "Rajesh Shera",
         "cast": "Tom Alter",
-        "production": "Rajesh Shera Productions"
+        "production": "Raj Shera Productions, AMX Filmworks"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2009-05-20T09:55:05-07:00",
+      "description": "Thomas, a British schoolteacher in the Andamans, loses his wife and daughter to the tsunami. Tom Alter plays a man living with grief beside the sea that caused it."
     },
     {
       "slug": "burrraahh",
@@ -296,39 +335,45 @@
         "dop": "Tapan Vyas",
         "director": "Sagar S Sharma",
         "cast": "Yuvraj Hans, Harish Verma",
-        "production": "Diy Entertainment"
+        "production": "DIY Entertainment, Speed Records"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2012-09-18T08:33:49-07:00",
+      "description": "College friends enter a national folk dance festival to save their college. A Punjabi campus film powered by bhangra, friendship and first love."
     },
     {
       "slug": "vaat-vaat-ma-adla-badli",
       "title": "Vaat Vaat Ma Adla Badli",
       "category": "Web Series",
-      "year": 2022,
+      "year": 2024,
       "thumbnailUrl": "/assets/Vaat vaat ma adla badli.webp",
       "videoUrl": "https://www.youtube.com/watch?v=n4VlTvZcGdE",
       "credits": {
         "dop": "Tapan Vyas",
         "director": "Kartavya Shah",
         "cast": "Malhar Thakar, Puja Joshi",
-        "production": "Shemaroo Gujarati"
+        "platform": "ShemarooMe"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2024-02-12T21:37:16-08:00",
+      "description": "Anand and Khushi fall in love and marry without their parents’ approval. Now two very different families have to find a way to live with it."
     },
     {
       "slug": "medal",
       "title": "Medal",
       "category": "Feature Film",
-      "year": 2023,
+      "year": 2022,
       "thumbnailUrl": "/assets/medal.webp",
       "videoUrl": "https://www.youtube.com/watch?v=3QPPs2F3y7s",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Dhaval Jinesh Shukal",
+        "director": "Dhaval Jitesh Shukal",
         "cast": "Jayesh More, Kinjal Rajpriya",
-        "production": "Dhaval Jinesh Shukal"
+        "production": "Navkar Production"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2025-08-11T03:25:49-07:00",
+      "description": "A teacher turns down a private-school job for a government school and prepares his students for a state sports competition."
     },
     {
       "slug": "matsyavedh",
@@ -339,11 +384,13 @@
       "videoUrl": "https://www.youtube.com/watch?v=u6UEdSATkEk",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Krutarth Bhatt",
-        "cast": "RJ Devki, Manav Gohil",
-        "production": "Shemaroo Gujarati"
+        "director": "Nirav Barot",
+        "cast": "RJ Devaki, Manav Gohil",
+        "production": "Bankai Films"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2022-09-28T04:57:54-07:00",
+      "description": "A therapist guides her patient towards planning the perfect murder. A psychological crime thriller starring RJ Devaki and Manav Gohil."
     },
     {
       "slug": "vitthal-teedi",
@@ -356,24 +403,28 @@
         "dop": "Tapan Vyas",
         "director": "Abhishek Jain",
         "cast": "Pratik Gandhi",
-        "production": "OHO Gujarati"
+        "production": "CineMan Productions"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2026-04-09T21:00:09-07:00",
+      "description": "Vitthal grows up with little except a rare gift for cards, and it carries him from small-town games to far higher stakes. Adapted from a short story by Mukesh Sojitra."
     },
     {
       "slug": "ittaa-kittaa",
       "title": "Ittaa Kittaa",
       "category": "Feature Film",
       "year": 2024,
-      "thumbnailUrl": "/assets/itta kitta 1.webp",
+      "thumbnailUrl": "/assets/itta kitta.webp",
       "videoUrl": "https://www.youtube.com/watch?v=SndmYECnuys",
       "credits": {
         "dop": "Tapan Vyas",
-        "director": "Abhinn-Kshama",
+        "director": "Abhinn Sharma, Manthan Purohit",
         "cast": "Raunaq Kamdar, Manasi Parekh",
-        "production": "Abhinn-Kshama Films"
+        "production": "Janvi Productions"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2024-01-02T22:30:11-08:00",
+      "description": "Kavya and Nirav cannot have children and decide to adopt. By accident, they bring home two girls, aged seven and thirteen, and have to become a family."
     },
     {
       "slug": "o-taareee",
@@ -386,9 +437,11 @@
         "director": "Tapan Vyas",
         "dop": "Tapan Vyas",
         "cast": "Janki Bodiwala, Revanta Sarabhai, Jayesh More",
-        "production": "O Taareee Productions"
+        "production": "Mark Entertainment"
       },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2016-10-28T09:29:05-07:00",
+      "description": "College life means friendship, romance and rivalry until a political murder pulls one group of friends into its aftermath. Directed and shot by Tapan Vyas."
     },
     {
       "slug": "paaghadi",
@@ -400,25 +453,12 @@
       "credits": {
         "director": "Tapan Vyas",
         "dop": "Tapan Vyas",
-        "cast": "Revanta Sarabhai, Tillana Desai",
-        "production": "Paaghadi Films"
+        "cast": "Revanta Sarabhai, Tilana Desai",
+        "production": "Tachyon Films"
       },
-      "featured": false
-    },
-    {
-      "slug": "vaat-vaat-ma-3",
-      "title": "Vaat Vaat Ma 3",
-      "category": "Web Series",
-      "year": 2023,
-      "thumbnailUrl": "/assets/vaat vaat ma 3.webp",
-      "videoUrl": "https://youtu.be/n4VlTvZcGdE",
-      "credits": {
-        "dop": "Tapan Vyas",
-        "director": "Kartavya Shah",
-        "cast": "Malhar Thakar, Puja Joshi",
-        "production": "Shemaroo Gujarati"
-      },
-      "featured": false
+      "featured": false,
+      "trailerDate": "2018-06-17T05:14:01-07:00",
+      "description": "Aaditya returns from the USA to fulfil his grandfather’s last wish, a study of Gujarat’s meteor showers. With Chanda beside him, it becomes a journey across the state. Directed and shot by Tapan Vyas."
     }
   ],
   "projects": [
@@ -426,7 +466,6 @@
       "slug": "ittaa-kittaa",
       "title": "Ittaa Kittaa",
       "subtitle": "Feature Film",
-      "year": 2024,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/itta kitta 1.webp",
       "videoUrl": "https://www.youtube.com/watch?v=SndmYECnuys",
@@ -436,7 +475,6 @@
       "slug": "lakiro",
       "title": "Lakiro",
       "subtitle": "Feature Film",
-      "year": 2023,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/Lakiro.webp",
       "videoUrl": "https://www.youtube.com/watch?v=y3qYDPDN5M8",
@@ -446,7 +484,6 @@
       "slug": "vitthal-teedi",
       "title": "Vitthal Teedi",
       "subtitle": "Web Series",
-      "year": 2021,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/vitthal teedi web series.webp",
       "videoUrl": "https://www.youtube.com/watch?v=3m-fYrJIjqg",
@@ -456,7 +493,6 @@
       "slug": "thai-jashe",
       "title": "Thai Jashe!",
       "subtitle": "Feature Film",
-      "year": 2016,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/thai jashe.webp",
       "videoUrl": "https://www.youtube.com/watch?v=aev_Nu7vqhI",
@@ -466,7 +502,6 @@
       "slug": "lagan-laagii-re",
       "title": "Lagan Laagii Re",
       "subtitle": "Feature Film",
-      "year": 2025,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/lagan laagi re.webp",
       "videoUrl": "https://www.youtube.com/watch?v=Nmmfm_J2Q98",
@@ -476,7 +511,6 @@
       "slug": "aum-mangalam-singlem",
       "title": "Aum Mangalam Singlem",
       "subtitle": "Feature Film",
-      "year": 2022,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/aum manglam singlam.webp",
       "videoUrl": "https://www.youtube.com/watch?v=vtR0Uxxox04",
@@ -486,7 +520,6 @@
       "slug": "love-ni-bhavai",
       "title": "Love Ni Bhavai",
       "subtitle": "Feature Film",
-      "year": 2017,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/love ni bhavai.webp",
       "videoUrl": "https://www.youtube.com/watch?v=OlsM8Nwb6nA",
@@ -496,7 +529,6 @@
       "slug": "matsyavedh",
       "title": "Matsyavedh",
       "subtitle": "Web Series",
-      "year": 2022,
       "client": "Cinematographer",
       "thumbnailUrl": "/assets/matsyavedh web series .webp",
       "videoUrl": "https://www.youtube.com/watch?v=u6UEdSATkEk",
@@ -513,43 +545,19 @@
       "accent": "saffron"
     },
     {
-      "id": "commercial",
-      "name": "Commercial Filmmaking",
-      "shortDesc": "Brand films and campaigns that feel cinematic, not corporate.",
-      "longDesc": "Working with agencies and direct-to-brand clients across FMCG, fashion, luxury, and technology. Every commercial brief is treated as a short film brief — concept, lighting, movement, and edit work in harmony to create ads that audiences actually want to watch.",
-      "icon": "film",
-      "accent": "crimson"
-    },
-    {
-      "id": "music-videos",
-      "name": "Music Videos",
-      "shortDesc": "Visuals that amplify the emotion of the track — not just illustrate it.",
-      "longDesc": "Extensive work across Bollywood, Indie Hindi, and fusion genres. Comfortable directing and DPing simultaneously for budget-conscious productions, or leading larger crews for label projects. Strong aesthetic instinct for colour, movement, and the precise moment to cut.",
-      "icon": "music",
-      "accent": "teal"
-    },
-    {
-      "id": "short-films",
-      "name": "Short Films",
-      "shortDesc": "Festival-ready short film cinematography — intimate, precise, resonant.",
-      "longDesc": "Multiple selections at MAMI, IFFK, and international festivals. I work closely with debut directors to find the visual language of their story without over-designing it. Natural light, available locations, and disciplined prep are always the starting point.",
+      "id": "direction",
+      "name": "Film Direction",
+      "shortDesc": "Director of O Taareee, Mijaaj and Paaghadi.",
+      "longDesc": "I have directed three Gujarati feature films, O Taareee, Mijaaj and Paaghadi, and photographed each of them as well. Directing from behind the camera keeps performance, light and movement in one conversation from the first reading to the final frame.",
       "icon": "clapperboard",
-      "accent": "saffron"
-    },
-    {
-      "id": "creative-direction",
-      "name": "Creative Direction",
-      "shortDesc": "End-to-end visual concepting for campaigns, lookbooks, and digital content.",
-      "longDesc": "Beyond the camera — mood boarding, reference curation, location scouting, wardrobe palette direction, and post-grade supervision. I help brands and artists develop a coherent visual identity that travels across formats.",
-      "icon": "compass",
       "accent": "crimson"
     },
     {
-      "id": "advertisement",
-      "name": "Advertisement",
-      "shortDesc": "High-impact visual narratives crafted specifically for brands, products, and advertising campaigns.",
-      "longDesc": "Delivering visually striking advertisement campaigns that capture the core essence of a brand. I specialize in fast-paced production environments, utilizing dynamic lighting and bold camera movements to create engaging spots for both digital and broadcast platforms.",
-      "icon": "megaphone",
+      "id": "production",
+      "name": "Film Production",
+      "shortDesc": "Available for features, web series and branded films.",
+      "longDesc": "I am available to produce feature films, web series and branded work. Get in touch to talk about your project, its scale and where it is set.",
+      "icon": "film",
       "accent": "teal"
     }
   ],
@@ -557,26 +565,57 @@
     {
       "id": "instagram",
       "label": "Instagram",
-      "url": "https://www.instagram.com/tapanvyas?igsh=ZTY0bXRjbmVtNmpr&utm_source=qr",
+      "url": "https://www.instagram.com/tapanvyas/",
       "icon": "instagram"
     },
     {
       "id": "facebook",
       "label": "Facebook",
-      "url": "https://www.facebook.com/tapan.vyas.3?mibextid=wwXIfr&rdid=osT7ed6WWPUZiRIu&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1CDixpMBzA%2F%3Fmibextid%3DwwXIfr#",
+      "url": "https://www.facebook.com/tapan.vyas.3",
       "icon": "facebook"
     },
     {
       "id": "imdb",
       "label": "IMDb",
-      "url": "https://www.imdb.com/name/nm2935808/?ref_=fn_t_1",
+      "url": "https://www.imdb.com/name/nm2935808/",
       "icon": "film"
     }
   ],
   "contactInfo": {
     "email": "tapanvyas@gmail.com",
-    "phone": "+91 98765 43210",
     "baseCity": "Mumbai / Ahmedabad",
     "availability": "Available for projects across India & internationally"
-  }
+  },
+  "workTypes": [
+    {
+      "id": "feature-films",
+      "name": "Feature Films",
+      "shortDesc": "Gujarati, Hindi and Punjabi features, from intimate dramas to comedies and thrillers.",
+      "icon": "camera"
+    },
+    {
+      "id": "web-series",
+      "name": "Web Series",
+      "shortDesc": "Long-form stories for Gujarati streaming platforms, including Vitthal Teedi and Matsyavedh.",
+      "icon": "film"
+    },
+    {
+      "id": "commercials",
+      "name": "Commercials & Ad Films",
+      "shortDesc": "Brand films and campaigns that feel cinematic, not corporate.",
+      "icon": "megaphone"
+    },
+    {
+      "id": "music-videos",
+      "name": "Music Videos",
+      "shortDesc": "Visuals that amplify the emotion of the track — not just illustrate it.",
+      "icon": "music"
+    },
+    {
+      "id": "short-films",
+      "name": "Short Films",
+      "shortDesc": "Festival-ready short film cinematography — intimate, precise, resonant.",
+      "icon": "clapperboard"
+    }
+  ]
 }

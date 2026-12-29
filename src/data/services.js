@@ -5,4 +5,7 @@
 
 import portfolioData from './portfolio.json';
 
-export const services = portfolioData.services;
+export const services = portfolioData.services;
+
+export const workTypes = portfolioData.workTypes;
+

@@ -23,9 +23,9 @@ export default defineConfig({
           if (id.includes('node_modules/react-router') || id.includes('node_modules/framer-motion')) {
             return 'vendor-ui';
           }
-          // Vendor: Scroll libraries
-          if (id.includes('node_modules/gsap') || id.includes('node_modules/lenis')) {
-            return 'vendor-scroll';
+          // Vendor: GSAP (only pages with pinned scroll load it)
+          if (id.includes('node_modules/gsap')) {
+            return 'vendor-gsap';
           }
         },
       },

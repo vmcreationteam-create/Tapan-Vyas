@@ -4,15 +4,14 @@
 // ============================================================
 
 import React, { lazy, Suspense } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 import HeroSection        from '../components/sections/HeroSection';
+import CTASection         from '../components/sections/CTASection';
 
 import SectionHeading     from '../components/ui/SectionHeading';
 import VideoPlaceholder   from '../components/ui/VideoPlaceholder';
-import useScrollReveal    from '../hooks/useScrollReveal';
-import { useTitle }       from '../hooks/useTitle';
 import { projects }       from '../data/projects';
 
 // Lazy load heavy scroll section
@@ -23,12 +22,7 @@ const StorytellingSection = lazy(() =>
 
 // ── Selected Projects Section ─────────────────────────────────
 function SelectedProjectCard({ project, index }) {
-  const navigateHook = useNavigate();
   const [hovered, setHovered] = React.useState(false);
-  const navigate = React.useCallback(
-    () => navigateHook(`/portfolio/${project.slug}`),
-    [project.slug, navigateHook]
-  );
 
   const isEven = index % 2 === 0;
 
@@ -37,21 +31,24 @@ function SelectedProjectCard({ project, index }) {
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.7, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
-      onClick={navigate}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        display: 'grid',
-        gridTemplateColumns: isEven ? '1fr 1fr' : '1fr 1fr',
-        gap: '2rem',
-        alignItems: 'center',
-        cursor: 'none',
         paddingBlock: '2rem',
         borderBottom: '1px solid rgba(200,169,110,0.08)',
       }}
-      className="project-card-grid"
     >
+      <Link
+        to={`/portfolio/${project.slug}`}
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          gap: '2rem',
+          alignItems: 'center',
+        }}
+        className="project-card-grid"
+      >
       {/* Media — left on even, right on odd */}
       <div style={{ order: isEven ? 0 : 1 }}>
         <div
@@ -65,10 +62,8 @@ function SelectedProjectCard({ project, index }) {
           <VideoPlaceholder
             thumbnailUrl={project.thumbnailUrl}
             title={project.title}
-            titleHindi={project.titleHindi}
             accentColor={project.accentColor || 'var(--saffron)'}
-            onPlay={navigate}
-            aspectRatio="16/9"
+            aspectRatio="3/2"
           />
         </div>
       </div>
@@ -96,7 +91,6 @@ function SelectedProjectCard({ project, index }) {
             letterSpacing: '0.14em',
             textTransform: 'uppercase',
             color: project.accentColor || 'var(--saffron)',
-            opacity: 0.7,
             marginBottom: '1rem',
           }}
         >
@@ -152,6 +146,7 @@ function SelectedProjectCard({ project, index }) {
           </svg>
         </div>
       </div>
+      </Link>
     </motion.article>
   );
 }
@@ -165,7 +160,7 @@ function SelectedProjects() {
       <div className="container">
         <SectionHeading
           eyebrow="Selected Projects"
-          heading="The work that defines us."
+          heading="The work that defines me."
           accentColor="var(--crimson)"
           style={{ marginBottom: 'var(--space-12)' }}
         />
@@ -191,83 +186,8 @@ function SelectedProjects() {
   );
 }
 
-// ── CTA Section ───────────────────────────────────────────────
-function CTASection() {
-  const ref = useScrollReveal({ delay: 100 });
-  return (
-    <section
-      style={{
-        padding: 'var(--space-32) 0',
-        background: 'var(--off-black)',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
-      aria-label="Call to action"
-    >
-
-
-      <div
-        className="container"
-        style={{ textAlign: 'center', position: 'relative' }}
-        ref={ref}
-      >
-
-
-        <h2
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(2rem, 5vw, 3.5rem)',
-            fontWeight: 300,
-            letterSpacing: '0.04em',
-            lineHeight: 1.2,
-            color: 'var(--white)',
-            marginBottom: '2.5rem',
-            maxWidth: '18ch',
-            marginInline: 'auto',
-          }}
-        >
-          Bring your story to the screen with award-winning vision.
-        </h2>
-
-        <Link
-          to="/contact"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.6rem',
-            fontFamily: 'var(--font-body)',
-            fontSize: 'var(--text-sm)',
-            letterSpacing: '0.14em',
-            textTransform: 'uppercase',
-            color: 'var(--black)',
-            background: 'var(--saffron)',
-            border: '1px solid var(--saffron)',
-            padding: '0.8rem 2.2rem',
-            textDecoration: 'none',
-            transition: 'background 220ms ease, color 220ms ease',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = 'var(--crimson)';
-            e.currentTarget.style.borderColor = 'var(--crimson)';
-            e.currentTarget.style.color = 'var(--white)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = 'var(--saffron)';
-            e.currentTarget.style.borderColor = 'var(--saffron)';
-            e.currentTarget.style.color = 'var(--black)';
-          }}
-        >
-          Get in Touch
-        </Link>
-      </div>
-    </section>
-  );
-}
-
 // ── Page assembly ─────────────────────────────────────────────
 export default function Home() {
-  useTitle('');
-
   return (
     <>
       <HeroSection />

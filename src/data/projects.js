@@ -6,5 +6,11 @@
 // ============================================================
 
 import portfolioData from './portfolio.json';
+import { getReelBySlug } from './reels';
 
-export const projects = portfolioData.projects;
+export const projects = portfolioData.projects.map((project) => ({
+  ...project,
+  year: getReelBySlug(project.slug).year,
+  description: getReelBySlug(project.slug).description,
+}));
+

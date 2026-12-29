@@ -3,8 +3,25 @@
    Bollywood Golden Age meets Modern Editorial
    ============================================================ */
 
-/* ---------- Google Fonts ---------- */
-/* Loaded non-blockingly via <link> in index.html — no @import needed */
+/* ---------- Fonts (self-hosted, latin subset) ---------- */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-300-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
+}
 
 /* ---------- CSS Custom Properties ---------- */
 :root {
@@ -46,11 +63,11 @@
 
   /* Typography */
   --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-devanagari: 'Tiro Devanagari Hindi', serif;
+  --font-devanagari: 'Cormorant Garamond', 'Nirmala UI', 'Noto Serif Devanagari', serif;
   --font-body: 'DM Sans', system-ui, sans-serif;
 
   /* Font Scales (fluid) */
-  --text-xs: clamp(0.65rem, 1vw, 0.75rem);
+  --text-xs: clamp(0.72rem, 1vw, 0.75rem);
   --text-sm: clamp(0.8rem, 1.5vw, 0.875rem);
   --text-base: clamp(0.9rem, 2vw, 1rem);
   --text-md: clamp(1rem, 2.5vw, 1.125rem);
@@ -102,12 +119,9 @@
   --glow-teal: 0 0 40px rgba(26, 122, 138, 0.2);
 
   /* Navbar backgrounds (dark mode defaults) */
-  --nav-bg-top: rgba(6, 5, 10, 0.6);
+  --nav-bg-top: rgba(6, 5, 10, 0.94);
   --nav-bg-scrolled: rgba(6, 5, 10, 0.92);
   --nav-border: rgba(200, 169, 110, 0.12);
-
-  /* Film grain overlay opacity */
-  --grain-opacity: 0.04;
 }
 
 /* ---------- Light Theme Overrides ---------- */
@@ -125,8 +139,8 @@
   --white-muted: #534535;
 
   /* Accents — richer, deeper, fully saturated */
-  --saffron: #b85c00;
-  --saffron-light: #d97000;
+  --saffron: #a65200;
+  --saffron-light: #a65200;
   --saffron-dim: #7a3c00;
   --crimson: #8b0a1e;
   --crimson-light: #b01428;
@@ -135,7 +149,7 @@
   --teal-light: #177a8e;
   --teal-dim: #083848;
   --gold: #7c5a20;
-  --gold-light: #a07830;
+  --gold-light: #7c5a20;
   --gold-dim: #503a10;
 
   /* Ornamental borders — clearly visible */
@@ -146,12 +160,9 @@
   --glow-teal: 0 0 32px rgba(14, 90, 106, 0.2);
 
   /* Navbar-specific backgrounds (light mode) */
-  --nav-bg-top: rgba(245, 238, 226, 0.82);
+  --nav-bg-top: rgba(245, 238, 226, 0.94);
   --nav-bg-scrolled: rgba(236, 228, 212, 0.97);
   --nav-border: rgba(124, 90, 32, 0.3);
-
-  /* Slightly reduced grain */
-  --grain-opacity: 0.02;
 }
 
 /* ---------- Smooth theme transition ---------- */
@@ -170,7 +181,6 @@ html {
 
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -197,6 +207,15 @@ body {
   select,
   label {
     cursor: none;
+  }
+
+  .native-cursor,
+  .native-cursor * {
+    cursor: auto;
+  }
+
+  .native-cursor button {
+    cursor: pointer;
   }
 }
 
@@ -265,20 +284,6 @@ button {
 :focus-visible {
   outline: 2px solid var(--saffron);
   outline-offset: 3px;
-}
-
-/* ---------- Film Grain Overlay (pseudo-element on body) ---------- */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: var(--z-overlay);
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 128px 128px;
-  mix-blend-mode: overlay;
 }
 
 /* ---------- Sepia/Haldi warm tint on images ---------- */
@@ -390,14 +395,6 @@ body::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  html {
-    scroll-behavior: auto;
-  }
-
-  body::after {
-    display: none;
   }
 }
 

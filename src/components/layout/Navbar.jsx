@@ -173,31 +173,6 @@ function MobileMenu({ isOpen, onClose }) {
               </motion.div>
             ))}
           </motion.nav>
-
-          {/* Bottom ornament + theme toggle in mobile menu */}
-          <div
-            style={{
-              position: 'absolute',
-              bottom: '2rem',
-              left: '2rem',
-              right: '2rem',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <span
-              style={{
-                fontFamily: 'var(--font-devanagari)',
-                fontSize: '1.5rem',
-                color: 'var(--saffron)',
-                opacity: 0.3,
-                letterSpacing: '0.5em',
-              }}
-            >
-              ॐ
-            </span>
-          </div>
         </motion.div>
       )}
     </AnimatePresence>
@@ -211,9 +186,11 @@ export default function Navbar() {
   const location                  = useLocation();
 
   // Close menu on route change
-  useEffect(() => {
+  const [menuPath, setMenuPath]   = useState(location.pathname);
+  if (menuPath !== location.pathname) {
+    setMenuPath(location.pathname);
     setMenuOpen(false);
-  }, [location.pathname]);
+  }
 
   // Detect scroll to intensify navbar bg
   useEffect(() => {
@@ -256,7 +233,7 @@ export default function Navbar() {
           {/* ── Logo / Wordmark ── */}
           <NavLink
             to="/"
-            aria-label="Home"
+            aria-label="Tapan Vyas, home"
             style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', textDecoration: 'none' }}
           >
             <RangoliMark size={28} />

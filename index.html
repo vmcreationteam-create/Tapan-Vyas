@@ -1,136 +1,141 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- ── Primary Meta ── -->
+    <!--seo-->
     <title>Tapan Vyas | Cinematographer & Director of Photography</title>
-    <meta name="description" content="Tapan Vyas is an Indian cinematographer & Director of Photography based in Mumbai & Ahmedabad. FTII Pune alumnus with 20+ years' experience across 35+ feature films and 100+ commercials — feature films, web series, ad films, and music videos." />
-    <meta name="author" content="Tapan Vyas" />
-    <meta name="theme-color" content="#06050a" />
+    <meta name="description" content="" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://tapanvyas.com/" />
+    <link rel="canonical" href="https://www.tapanvyas.com/" />
+    <meta property="og:title" content="" />
+    <meta property="og:description" content="" />
+    <meta property="og:url" content="" />
+    <meta property="og:image" content="" />
+    <!--/seo-->
+    <meta name="author" content="Tapan Vyas" />
+    <meta name="theme-color" content="#faf6f0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tapan Vyas — Cinematographer" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- ── Open Graph ── -->
-    <meta property="og:type"        content="website" />
-    <meta property="og:site_name"   content="Tapan Vyas — Cinematographer" />
-    <meta property="og:locale"      content="en_IN" />
-    <meta property="og:title"       content="Tapan Vyas | Cinematographer & Director of Photography" />
-    <meta property="og:description" content="Indian cinematographer & Director of Photography — 20+ years, 35+ feature films, 100+ commercials. Crafting stories through light and motion." />
-    <meta property="og:image"       content="https://tapanvyas.com/image.webp" />
-    <meta property="og:image:alt"   content="Tapan Vyas — Cinematographer & Director of Photography" />
-    <meta property="og:url"         content="https://tapanvyas.com/" />
-
-    <!-- ── Twitter Card ── -->
-    <meta name="twitter:card"        content="summary_large_image" />
-    <meta name="twitter:title"       content="Tapan Vyas | Cinematographer & Director of Photography" />
-    <meta name="twitter:description" content="Indian cinematographer & Director of Photography — 20+ years, 35+ feature films, 100+ commercials." />
-    <meta name="twitter:image"       content="https://tapanvyas.com/image.webp" />
-
-    <!-- ── Favicon ── -->
     <link rel="icon" type="image/webp" href="/favicon.webp" />
-    <link rel="apple-touch-icon"      href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- ── Structured Data — Person + WebSite ── -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Person",
-          "@id": "https://tapanvyas.com/#person",
-          "name": "Tapan Vyas",
-          "jobTitle": "Cinematographer, Director of Photography",
-          "description": "Tapan Vyas is an Indian cinematographer and Director of Photography trained at the Film and Television Institute of India (FTII), Pune. Over 20+ years he has shot 35+ feature films and 100+ business films across Gujarati, Hindi and regional Indian cinema.",
-          "url": "https://tapanvyas.com/",
-          "image": "https://tapanvyas.com/profile_picture.webp",
-          "email": "mailto:tapanvyas@gmail.com",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Mumbai / Ahmedabad",
-            "addressCountry": "IN"
-          },
-          "alumniOf": {
-            "@type": "CollegeOrUniversity",
-            "name": "Film and Television Institute of India, Pune"
-          },
-          "knowsAbout": ["Cinematography", "Director of Photography", "Commercial Filmmaking", "Music Videos", "Short Films", "Creative Direction"],
-          "sameAs": [
-            "https://www.instagram.com/tapanvyas",
-            "https://www.facebook.com/tapan.vyas.3",
-            "https://www.imdb.com/name/nm2935808/"
-          ]
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://tapanvyas.com/#website",
-          "url": "https://tapanvyas.com/",
-          "name": "Tapan Vyas | Cinematographer & Director of Photography",
-          "description": "Official portfolio of cinematographer and Director of Photography Tapan Vyas.",
-          "publisher": { "@id": "https://tapanvyas.com/#person" },
-          "inLanguage": "en"
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/cormorant-garamond-latin-300-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/dm-sans-latin-wght-normal.woff2" />
+
+    <!-- Aperture intro: first visit to the home page only, CSS after this line. -->
+    <script>
+      try {
+        if (
+          location.pathname === '/' &&
+          !sessionStorage.getItem('intro') &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          sessionStorage.setItem('intro', '1');
+          document.documentElement.classList.add('intro');
         }
-      ]
-    }
+      } catch {}
     </script>
-
-    <!--
-      ── Google Fonts — preconnect first, then non-blocking load ──
-      Loading order:
-        1. Preconnect to establish TCP/TLS to fonts.googleapis.com
-        2. Preload the stylesheet
-        3. Non-blocking stylesheet with media="print" → onload swap
-    -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- Preload critical font files (Cormorant Garamond 300 + Tiro Devanagari) -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
-    />
-    <!-- Non-blocking font stylesheet -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
-      />
-    </noscript>
-
-    <!-- ── Performance Optimizations ── -->
-    <link rel="preload" as="image" href="/image.webp" />
-    <link rel="dns-prefetch" href="https://www.youtube.com" />
-    <link rel="dns-prefetch" href="https://i.ytimg.com" />
-    <link rel="dns-prefetch" href="https://player.vimeo.com" />
-    <!-- ── Inline critical CSS — prevent FOUC on first paint ── -->
     <style>
-      /* Ensure body background is set immediately — no white flash */
-      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-      html { background: #06050a; }
-      body {
-        background: #06050a;
+      html { background: #faf6f0; }
+      #intro { display: none; }
+      .intro #intro {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        overflow: hidden;
+        pointer-events: none;
+        animation: intro-end 0s 1.25s forwards;
+      }
+      #intro svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #intro .iris { animation: iris-turn 0.85s 0.4s cubic-bezier(0.6, 0, 0.2, 1) both; }
+      #intro .iris path {
+        fill: #15110c;
+        stroke: #8c6e3f;
+        stroke-width: 0.12;
+        animation: iris-open 0.85s 0.4s cubic-bezier(0.6, 0, 0.2, 1) both;
+      }
+      #intro p {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 0.9rem;
+        background: radial-gradient(ellipse 36rem 9rem, #15110c 60%, transparent);
         color: #f7f0e6;
-        -webkit-font-smoothing: antialiased;
-        overflow-x: hidden;
+        font: 300 clamp(2rem, 6vw, 4rem) / 1 'Cormorant Garamond', Georgia, serif;
+        letter-spacing: 0.14em;
+        text-indent: 0.14em;
+        text-transform: uppercase;
+        animation: intro-fade 0.25s 0.4s ease-out forwards;
       }
-      /* Root mounting point */
-      #root {
-        min-height: 100dvh;
-        display: flex;
-        flex-direction: column;
+      #intro small {
+        color: #c8a96e;
+        font: 400 0.7rem / 1 'DM Sans', system-ui, sans-serif;
+        letter-spacing: 0.08em;
+        text-indent: 0.08em;
       }
+      #intro .hud {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template: auto 1fr auto / 1fr 1fr;
+        padding: clamp(1.25rem, 3vw, 2.25rem);
+        color: #c8a96e;
+        font: 400 0.7rem / 1.4 ui-monospace, Consolas, monospace;
+        letter-spacing: 0.12em;
+        animation: intro-fade 0.2s 0.7s ease-out forwards;
+      }
+      #intro .hud > :nth-child(even) { text-align: right; }
+      #intro .hud > :nth-child(n + 3) { align-self: end; grid-row: 3; }
+      #intro .stop { display: inline-block; height: 1.4em; overflow: hidden; vertical-align: bottom; }
+      #intro .stop b {
+        display: block;
+        font-weight: 400;
+        white-space: pre;
+        animation: stop-down 0.45s 0.4s steps(6, end) forwards;
+      }
+      @keyframes stop-down { to { transform: translateY(-8.4em); } }
+      @keyframes iris-open { to { transform: translate(31px, -75px); } }
+      @keyframes iris-turn { from { transform: rotate(-50deg); } }
+      @keyframes intro-fade { to { opacity: 0; } }
+      @keyframes intro-end { to { visibility: hidden; } }
     </style>
   </head>
   <body>
+    <div id="intro" aria-hidden="true">
+      <svg viewBox="-50 -50 100 100" preserveAspectRatio="xMidYMid slice">
+        <g class="iris">
+          <g transform="rotate(0)"><path d="M0 0H220V224Z" /></g>
+          <g transform="rotate(45)"><path d="M0 0H220V224Z" /></g>
+          <g transform="rotate(90)"><path d="M0 0H220V224Z" /></g>
+          <g transform="rotate(135)"><path d="M0 0H220V224Z" /></g>
+          <g transform="rotate(180)"><path d="M0 0H220V224Z" /></g>
+          <g transform="rotate(225)"><path d="M0 0H220V224Z" /></g>
+          <g transform="rotate(270)"><path d="M0 0H220V224Z" /></g>
+          <g transform="rotate(315)"><path d="M0 0H220V224Z" /></g>
+        </g>
+      </svg>
+      <p>Tapan Vyas<small>Cinematographer · Director · Producer</small></p>
+      <div class="hud">
+        <span>24 FPS</span><span>SHUTTER 180°</span>
+        <span>ISO 800 &nbsp; 5600K</span><span>T<span class="stop"><b>16
+11
+8
+5.6
+4
+2.8
+2</b></span></span>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

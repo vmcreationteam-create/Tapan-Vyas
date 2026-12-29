@@ -5,6 +5,7 @@
 // ============================================================
 
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 const variants = {
@@ -31,8 +32,10 @@ const variants = {
 };
 
 export default function PageTransition({ children }) {
+  const { pathname } = useLocation();
   return (
     <motion.div
+      data-page={pathname}
       variants={variants}
       initial="initial"
       animate="enter"

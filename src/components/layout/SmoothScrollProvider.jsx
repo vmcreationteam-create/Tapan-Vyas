@@ -1,67 +1,82 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
+import { useLocation, useNavigationType } from 'react-router-dom';
 import Lenis from 'lenis';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { setLenis, getLenis } from '../../utils/smoothScroll';
 
-gsap.registerPlugin(ScrollTrigger);
+// Scroll position of each history entry, so Back returns to the same place.
+const positions = new Map();
+const USER_SCROLL = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
 
-export const LenisContext = React.createContext(null);
+// Lenis must do the jump itself. It overrides window.scrollTo while a
+// wheel scroll is still easing out, which left new pages part-way down.
+function jump(y) {
+  const lenis = getLenis();
+  if (!lenis) return window.scrollTo(0, y);
+  lenis.resize();
+  lenis.scrollTo(y, { immediate: true, force: true });
+}
+
+// The page mounts after the exit animation and grows as its sections load,
+// so hold the position briefly unless the visitor starts scrolling.
+function restore(y, pathname) {
+  const end = performance.now() + 1600;
+  let frame;
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    USER_SCROLL.forEach((type) => window.removeEventListener(type, stop));
+  };
+  const tick = () => {
+    const page = document.querySelector('[data-page]');
+    if (page?.dataset.page === pathname && Math.abs(window.scrollY - y) > 2) jump(y);
+    if (performance.now() < end) frame = requestAnimationFrame(tick);
+    else stop();
+  };
+  USER_SCROLL.forEach((type) => window.addEventListener(type, stop, { passive: true }));
+  tick();
+  return stop;
+}
+
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 export default function SmoothScrollProvider({ children }) {
-  const lenisRef = useRef(null);
+  const { pathname, key } = useLocation();
+  const navigationType = useNavigationType();
 
   useEffect(() => {
-    // Skip on reduced-motion preference
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const lenis = new Lenis({
-      lerp: 0.08, // Physics-based linear interpolation for fluid motion
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
-      syncTouch: true, // Native touch scrolling feel
-    });
-
-    lenisRef.current = lenis;
-
-    // Check if the preloader will be visible
-    const lsSeen = sessionStorage.getItem('ls_seen');
-    if (!lsSeen) {
-      // Pause Lenis until the loader-complete event fires
-      lenis.stop();
-    }
-
-    const handleLoaderComplete = () => {
-      lenis.start();
-      setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 100);
-    };
-
-    window.addEventListener('loader-complete', handleLoaderComplete);
-
-    // Hook into GSAP ScrollTrigger
-    lenis.on('scroll', ScrollTrigger.update);
-
-    // Hook into GSAP ticker so ScrollTrigger stays in sync
-    const updateRaf = (time) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(updateRaf);
-    gsap.ticker.lagSmoothing(0);
-
+    // Touch keeps the browser's own scrolling; only the wheel is smoothed.
+    const lenis = new Lenis({ lerp: 0.08, autoRaf: true });
+    setLenis(lenis);
     return () => {
-      window.removeEventListener('loader-complete', handleLoaderComplete);
-      gsap.ticker.remove(updateRaf);
+      setLenis(null);
       lenis.destroy();
-      lenisRef.current = null;
     };
   }, []);
 
-  return (
-    <LenisContext.Provider value={lenisRef}>
-      {children}
-    </LenisContext.Provider>
-  );
+  useEffect(() => {
+    // Handled here while the site is open; the browser handles reloads.
+    const manual = () => { window.history.scrollRestoration = 'manual'; };
+    const auto = () => { window.history.scrollRestoration = 'auto'; };
+    manual();
+    window.addEventListener('pagehide', auto);
+    window.addEventListener('pageshow', manual);
+    return () => {
+      auto();
+      window.removeEventListener('pagehide', auto);
+      window.removeEventListener('pageshow', manual);
+    };
+  }, []);
+
+  useBrowserLayoutEffect(() => {
+    let stop;
+    if (navigationType !== 'POP') jump(0);
+    else if (positions.has(key)) stop = restore(positions.get(key), pathname);
+    return () => {
+      stop?.();
+      positions.set(key, window.scrollY);
+    };
+  }, [key, pathname, navigationType]);
+
+  return children;
 }

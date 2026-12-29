@@ -10,15 +10,15 @@
 // ============================================================
 
 import React, { useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Play } from 'lucide-react';
 
 import { getReelBySlug, getAdjacentReels } from '../data/reels';
-import useScrollReveal from '../hooks/useScrollReveal';
-import { useTitle } from '../hooks/useTitle';
+import NotFound from './NotFound';
 
 import YouTubeEmbed from '../components/ui/YouTubeEmbed';
+import { mediaSrc, mediaSrcSet } from '../utils/media';
 
 // ── Mandala credit divider ────────────────────────────────────
 function CreditDivider({ accent = 'var(--gold)' }) {
@@ -42,11 +42,29 @@ function CreditDivider({ accent = 'var(--gold)' }) {
   );
 }
 
+// ── Poster behind the play button ─────────────────────────────
+function Poster({ reel }) {
+  const image = {
+    src: mediaSrc(reel.thumbnailUrl),
+    srcSet: mediaSrcSet(reel.thumbnailUrl),
+    style: { position: 'absolute', inset: 0, width: '100%', height: '100%' },
+  };
+  return (
+    <>
+      <img {...image} sizes="480px" alt="" style={{ ...image.style, objectFit: 'cover', filter: 'blur(28px)', transform: 'scale(1.15)' }} />
+      <img {...image} sizes="(max-width: 900px) 95vw, 720px" alt={`${reel.title} poster`} fetchPriority="high" style={{ ...image.style, objectFit: 'contain' }} />
+      <div aria-hidden="true" style={{ ...image.style, background: reel.embeddable === false ? 'rgba(6,5,10,0.6)' : 'rgba(6,5,10,0.12)' }} />
+    </>
+  );
+}
+
 // ── Video embed section ───────────────────────────────────────
 function VideoEmbed({ reel }) {
   const [playing,   setPlaying]   = useState(false);
   const [playerReady, setPlayerReady] = useState(false);
-  const [hasError,    setHasError]    = useState(false);
+  // YouTube reports a blocked embed inside its own frame, so we cannot detect
+  // it here. Set "embeddable": false in portfolio.json for those trailers.
+  const hasError = reel.embeddable === false;
 
   return (
     <div
@@ -58,14 +76,15 @@ function VideoEmbed({ reel }) {
         overflow: 'hidden',
       }}
     >
+      {!playing && <Poster reel={reel} />}
+
       {/* ── Placeholder shown until play is clicked ── */}
-      {!playing && !hasError && (
+      {!playing && !hasError && reel.videoUrl && (
         <div
           style={{
             position: 'absolute',
             inset: 0,
             zIndex: 2,
-            background: 'var(--off-black)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -73,20 +92,6 @@ function VideoEmbed({ reel }) {
             gap: '1.5rem',
           }}
         >
-          {/* Shimmer */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background:
-                'linear-gradient(90deg, var(--gray-dark) 0%, var(--gray-mid) 50%, var(--gray-dark) 100%)',
-              backgroundSize: '200% 100%',
-              animation: 'shimmer 2.2s ease-in-out infinite',
-              opacity: 0.5,
-            }}
-          />
-
           {/* Rangoli ring play button */}
           <button
             onClick={() => setPlaying(true)}
@@ -131,58 +136,31 @@ function VideoEmbed({ reel }) {
                   position: 'absolute',
                   inset: '24px',
                   borderRadius: '50%',
-                  background: 'rgba(232,132,26,0.12)',
-                  border: '1.5px solid var(--saffron)',
+                  background: 'rgba(20,17,12,0.78)',
+                  border: '1.5px solid #f5a94e',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   transition: 'background 300ms ease',
                 }}
               >
-                <Play size={20} fill="var(--saffron)" color="var(--saffron)" />
+                <Play size={20} fill="#f5a94e" color="#f5a94e" />
               </div>
             </div>
 
-            {/* Labels */}
-            <div style={{ textAlign: 'center' }}>
-              {reel.titleHindi && (
-                <p
-                  style={{
-                    fontFamily: 'var(--font-devanagari)',
-                    fontSize: 'var(--text-xs)',
-                    color: 'var(--saffron)',
-                    opacity: 0.7,
-                    marginBottom: '0.3rem',
-                    letterSpacing: '0.08em',
-                  }}
-                >
-                  {reel.titleHindi}
-                </p>
-              )}
-              <p
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 'var(--text-xl)',
-                  fontWeight: 300,
-                  color: 'var(--white)',
-                  letterSpacing: '0.04em',
-                }}
-              >
-                {reel.title}
-              </p>
-              <p
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: 'var(--text-xs)',
-                  letterSpacing: '0.18em',
-                  textTransform: 'uppercase',
-                  color: 'var(--white-muted)',
-                  marginTop: '0.4rem',
-                }}
-              >
-                Click to play
-              </p>
-            </div>
+            <span
+              style={{
+                padding: '0.35rem 0.9rem',
+                background: 'rgba(20,17,12,0.78)',
+                fontFamily: 'var(--font-body)',
+                fontSize: 'var(--text-xs)',
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+                color: '#f7f0e6',
+              }}
+            >
+              Play trailer
+            </span>
           </button>
         </div>
       )}
@@ -194,7 +172,6 @@ function VideoEmbed({ reel }) {
           playing
           controls
           onReady={() => setPlayerReady(true)}
-          onError={() => setHasError(true)}
           style={{
             opacity: playerReady ? 1 : 0,
             transition: 'opacity 0.5s ease',
@@ -212,7 +189,6 @@ function VideoEmbed({ reel }) {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            background: 'var(--off-black)',
             gap: '1.5rem',
             zIndex: 3,
           }}
@@ -221,11 +197,11 @@ function VideoEmbed({ reel }) {
             style={{
               fontFamily: 'var(--font-body)',
               fontSize: 'var(--text-sm)',
-              color: 'var(--white-dim)',
+              color: '#f7f0e6',
               letterSpacing: '0.05em',
             }}
           >
-            This video has embedding disabled by the owner.
+            This trailer plays on YouTube only.
           </p>
           <a
             href={reel.videoUrl}
@@ -264,11 +240,13 @@ function VideoEmbed({ reel }) {
 }
 
 // ── Credits grid ─────────────────────────────────────────────
-function CreditsSection({ credits, accentColor }) {
+function CreditsSection({ credits }) {
   const LABEL_MAP = {
     director:   { en: 'Director'          },
+    writer:     { en: 'Writer'            },
     cast:       { en: 'Cast'              },
     production: { en: 'Production'        },
+    platform:   { en: 'Platform'          },
     dop:        { en: 'Director of Photography' },
     editor:     { en: 'Editor'            },
   };
@@ -277,7 +255,7 @@ function CreditsSection({ credits, accentColor }) {
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
         gap: '1.5rem',
         marginTop: '1rem',
       }}
@@ -385,65 +363,12 @@ function AdjacentCard({ reel: adjReel, direction }) {
 // ── Page ─────────────────────────────────────────────────────
 export default function ReelPage() {
   const { slug }           = useParams();
-  const navigate           = useNavigate();
   const reel               = getReelBySlug(slug);
 
-  useTitle(
-    reel
-      ? `${reel.title} (${reel.year}) | Tapan Vyas — Director of Photography`
-      : 'Project Not Found | Tapan Vyas',
-    reel
-      ? {
-          description: `${reel.title} (${reel.year}), a ${reel.category} shot by Tapan Vyas as Director of Photography. Directed by ${reel.credits?.director}${reel.credits?.cast ? `, starring ${reel.credits.cast}` : ''}.`,
-          image: reel.thumbnailUrl,
-        }
-      : { noindex: true }
-  );
-
   const { prev, next }     = reel ? getAdjacentReels(slug) : {};
-  const infoRef            = useScrollReveal({ delay: 0 });
 
   // 404 state
-  if (!reel) {
-    return (
-      <div
-        style={{
-          minHeight: '100dvh',
-          paddingTop: '6rem',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '1.5rem',
-          background: 'var(--black)',
-        }}
-      >
-
-        <h1
-          style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-3xl)', color: 'var(--white)' }}
-        >
-          Project not found.
-        </h1>
-        <button
-          onClick={() => navigate('/portfolio')}
-          style={{
-            fontFamily: 'var(--font-body)',
-            fontSize: 'var(--text-sm)',
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: 'var(--saffron-light)',
-            background: 'none',
-            border: 'none',
-            borderBottom: '1px solid var(--saffron)',
-            paddingBottom: '2px',
-            cursor: 'none',
-          }}
-        >
-          Back to Portfolio
-        </button>
-      </div>
-    );
-  }
+  if (!reel) return <NotFound />;
 
   // Pick accent by category
   const ACCENT_MAP = {
@@ -477,6 +402,7 @@ export default function ReelPage() {
             textTransform: 'uppercase',
             color: 'var(--white-muted)',
             textDecoration: 'none',
+            paddingBlock: '0.4rem',
             transition: 'color 200ms ease',
           }}
           onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--saffron-light)'; }}
@@ -487,98 +413,51 @@ export default function ReelPage() {
         </Link>
       </div>
 
-      {/* ── Full-width player ── */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        style={{ width: '100%', background: 'var(--off-black)' }}
-      >
-        <VideoEmbed reel={reel} />
-      </motion.div>
-
-      {/* ── Info section ── */}
-      <div className="container" style={{ paddingTop: 'var(--space-12)', paddingBottom: 'var(--space-16)' }}>
-        <div
-          ref={infoRef}
+      <div className="container" style={{ paddingBottom: 'var(--space-16)' }}>
+        <h1
           style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr auto',
-            gap: '2rem',
-            alignItems: 'start',
-            marginBottom: 'var(--space-8)',
+            fontFamily: 'var(--font-display)',
+            fontSize: 'var(--text-4xl)',
+            fontWeight: 300,
+            letterSpacing: '0.02em',
+            lineHeight: 1.05,
+            color: 'var(--white)',
           }}
-          className="reel-info-grid"
         >
-          {/* Title block */}
-          <div>
+          {reel.title}
+        </h1>
+        <p
+          style={{
+            margin: '0.6rem 0 1.5rem',
+            fontSize: 'var(--text-xs)',
+            letterSpacing: '0.16em',
+            textTransform: 'uppercase',
+            color: accent,
+          }}
+        >
+          {reel.category} · {reel.year}
+        </p>
 
-            <h1
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'var(--text-4xl)',
-                fontWeight: 300,
-                letterSpacing: '0.04em',
-                lineHeight: 1.1,
-                color: 'var(--white)',
-                marginBottom: '0.5rem',
-              }}
-            >
-              {reel.title}
-            </h1>
-            <p
-              style={{
-                fontFamily: 'var(--font-body)',
-                fontSize: 'var(--text-xs)',
-                letterSpacing: '0.16em',
-                textTransform: 'uppercase',
-                color: accent,
-                opacity: 0.75,
-              }}
-            >
-              {reel.category} — {reel.year}
-            </p>
-          </div>
-
-          {/* Year badge */}
-          <div
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(3rem, 6vw, 5rem)',
-              fontWeight: 300,
-              color: accent,
-              opacity: 0.08,
-              lineHeight: 1,
-              userSelect: 'none',
-              flexShrink: 0,
-            }}
-            aria-hidden="true"
+        <div className="reel-main">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            {reel.year}
+            <VideoEmbed reel={reel} />
+          </motion.div>
+          <div>
+            <p style={{ fontSize: 'var(--text-md)', lineHeight: 1.75, color: 'var(--white-dim)' }}>
+              {reel.description}
+            </p>
+            {reel.credits && (
+              <>
+                <CreditDivider accent={accent} />
+                <CreditsSection credits={reel.credits} />
+              </>
+            )}
           </div>
         </div>
-
-
-
-        {/* Credits */}
-        {reel.credits && (
-          <>
-            <CreditDivider accent={accent} />
-            <p
-              style={{
-                fontFamily: 'var(--font-body)',
-                fontSize: 'var(--text-xs)',
-                letterSpacing: '0.2em',
-                textTransform: 'uppercase',
-                color: accent,
-                marginBottom: '1rem',
-              }}
-            >
-              Credits
-            </p>
-            <CreditsSection credits={reel.credits} accentColor={accent} />
-          </>
-        )}
 
         {/* Next / Prev navigation */}
         <div
@@ -598,8 +477,9 @@ export default function ReelPage() {
       </div>
 
       <style>{`
-        @media (max-width: 540px) {
-          .reel-info-grid { grid-template-columns: 1fr !important; }
+        .reel-main { display: grid; gap: 2rem; align-items: start; }
+        @media (min-width: 900px) {
+          .reel-main { grid-template-columns: 1.75fr 1fr; gap: 3rem; }
         }
       `}</style>
     </div>
