@@ -28,12 +28,14 @@ function BackgroundReel({ paused, visible, onPlaying, onTitles }) {
   useEffect(() => {
     if (!allowsAutoplay()) return undefined;
     let timer;
+    // Let the aperture intro finish first, so it doesn't cover the reel's opening.
+    const delay = document.documentElement.classList.contains('intro') ? 2200 : 1500;
     const start = () => {
       timer = setTimeout(() => {
         // The tall version fits the whole picture above the name on upright screens.
         const tall = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
         setSrc(tall ? '/media/reel-loop-tall.mp4' : '/media/reel-loop-wide.mp4');
-      }, 1500);
+      }, delay);
     };
     if (document.readyState === 'complete') start();
     else window.addEventListener('load', start, { once: true });
@@ -220,7 +222,7 @@ export default function HeroSection() {
         .hero-name { transition: opacity 0.8s ease; }
         .hero-name.is-hidden { opacity: 0; }
         /* After the aperture intro, wait for the blades to clear. */
-        .intro .hero-content > * { animation-delay: 0.75s; }
+        .intro .hero-content > * { animation-delay: 1.45s; }
         @keyframes hero-rise {
           from { opacity: 0; transform: translateY(24px); }
         }
