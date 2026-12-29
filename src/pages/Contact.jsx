@@ -215,7 +215,7 @@ export default function Contact() {
     const mailto = `mailto:${contactInfo.email}?subject=${encodeURIComponent(subject || 'Project Enquiry')}&body=${encodeURIComponent(`Name: ${form.name}\n\n${form.message}`)}`;
 
     // Retrieve Google Apps Script URL from environment variables or hardcoded string
-    const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycbybXwC3mz1dJVFDqmjAyc6tsGojrFZXyW5mYLygP3Vmq3jK7rdJnyIysJx3TflC-xoUew/exec';
+    const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycbz8f4UKqdisrGv6eMnSHFH-VM4lHKAbnW7DHwrIbBqawaFwhIx843ISmrwElXN8HLI6/exec';
 
     if (GOOGLE_SCRIPT_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
       try {
