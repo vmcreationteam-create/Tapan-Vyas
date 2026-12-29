@@ -91,7 +91,6 @@ function SelectedProjectCard({ project, index }) {
             letterSpacing: '0.14em',
             textTransform: 'uppercase',
             color: project.accentColor || 'var(--saffron)',
-            opacity: 0.7,
             marginBottom: '1rem',
           }}
         >
@@ -161,7 +160,7 @@ function SelectedProjects() {
       <div className="container">
         <SectionHeading
           eyebrow="Selected Projects"
-          heading="The work that defines us."
+          heading="The work that defines me."
           accentColor="var(--crimson)"
           style={{ marginBottom: 'var(--space-12)' }}
         />

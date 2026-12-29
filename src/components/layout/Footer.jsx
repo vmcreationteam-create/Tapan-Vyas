@@ -111,12 +111,11 @@ export default function Footer() {
                 fontFamily: 'var(--font-devanagari)',
                 fontSize: 'var(--text-sm)',
                 color: 'var(--saffron)',
-                opacity: 0.7,
                 letterSpacing: '0.1em',
                 marginBottom: '1rem',
               }}
             >
-              Cinematographer
+              Cinematographer · Director · Producer
             </p>
             <p
               style={{
@@ -164,7 +163,7 @@ export default function Footer() {
                     letterSpacing: '0.06em',
                     color: isActive ? 'var(--saffron-light)' : 'var(--white-muted)',
                     textDecoration: 'none',
-                    marginBottom: '0.5rem',
+                    paddingBlock: '0.45rem',
                     transition: 'color 200ms ease',
                   })}
                 >
@@ -194,7 +193,8 @@ export default function Footer() {
                 fontSize: 'var(--text-sm)',
                 color: 'var(--white-dim)',
                 textDecoration: 'none',
-                marginBottom: '1.2rem',
+                paddingBlock: '0.45rem',
+                marginBottom: '0.8rem',
                 letterSpacing: '0.04em',
                 transition: 'color 200ms ease',
               }}

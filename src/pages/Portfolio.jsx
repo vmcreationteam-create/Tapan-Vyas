@@ -6,13 +6,17 @@
 //  - All from /data/reels.js
 // ============================================================
 
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useEffect, useState, useMemo, useRef } from 'react';
+
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import SectionHeading from '../components/ui/SectionHeading';
 import ReelCard from '../components/reel/ReelCard';
 import { reels, reelCategories } from '../data/reels';
 import { mediaSrc } from '../utils/media';
+
+// Filter and view of each history entry, so Back shows the same list.
+const remembered = new Map();
 
 // ── Filter pill ───────────────────────────────────────────────
 function FilterPill({ label, active, onClick }) {
@@ -118,8 +122,10 @@ function ReelList({ reels }) {
 }
 
 export default function Portfolio() {
-    const [activeCategory, setActiveCategory] = useState('All');
-    const [view, setView] = useState('Grid');
+    const { key } = useLocation();
+    const [activeCategory, setActiveCategory] = useState(() => remembered.get(key)?.activeCategory ?? 'All');
+    const [view, setView] = useState(() => remembered.get(key)?.view ?? 'Grid');
+    useEffect(() => { remembered.set(key, { activeCategory, view }); }, [key, activeCategory, view]);
 
     const filtered = useMemo(
         () =>

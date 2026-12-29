@@ -98,16 +98,6 @@ export default function StorytellingSection() {
               centerTime - 0.2
             );
           }
-        } else {
-          // Panel 0 (already visible, just slightly animate media)
-          if (mediaEl) {
-            tl.fromTo(
-              mediaEl,
-              { opacity: 0, scale: 0.94 },
-              { opacity: 1, scale: 1, duration: 0.2, ease: 'power2.out' },
-              0
-            );
-          }
         }
       });
     }, sectionRef);

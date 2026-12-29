@@ -1,417 +1,340 @@
-// src/components/sections/HeroSection.jsx
-// ============================================================
-//  HeroSection — full-viewport cinematic hero
-//  - Muted looping YouTube/Vimeo via ReactPlayer (lazy)
-//  - Dark gradient overlay with warm sepia tint
-//  - Cormorant Garamond name + tagline
-//  - Animated scroll indicator
-//  - Rangoli SVG corner ornaments
-// ============================================================
-
-import React, { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
+// Full-screen home hero. The set photo shows first; the muted showreel fades
+// in over it only once it is really playing.
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { mediaSrc, mediaSrcSet } from '../../utils/media';
+import { Pause, Play, X } from 'lucide-react';
 
-import YouTubeEmbed from '../ui/YouTubeEmbed';
+const PHOTO_WIDTHS = [800, 1200, 1920];
 
-// ── Rangoli corner ornament ───────────────────────────────────
-function CornerOrnament({ position }) {
-  const isRight  = position.includes('right');
-  const isBottom = position.includes('bottom');
+const FILMS = [
+  { slug: 'love-ni-bhavai', title: 'Love Ni Bhavai' },
+  { slug: 'o-taareee', title: 'O Taareee' },
+  { slug: 'mara-pappa-superhero', title: 'Mara Pappa Superhero' },
+  { slug: 'ittaa-kittaa', title: 'Ittaa Kittaa' },
+];
 
+// The reel opens with its own "Tapan Vyas" title card, up to this second.
+const TITLES_END = 8.2;
+
+function allowsAutoplay() {
+  return !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+}
+
+// Muted loop behind the headline. Loads after the page so it never delays it.
+function BackgroundReel({ paused, visible, onPlaying, onTitles }) {
+  const ref = useRef(null);
+  const [src, setSrc] = useState('');
+
+  useEffect(() => {
+    if (!allowsAutoplay()) return undefined;
+    let timer;
+    const start = () => {
+      timer = setTimeout(() => {
+        // The tall version fits the whole picture above the name on upright screens.
+        const tall = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+        setSrc(tall ? '/media/reel-loop-tall.mp4' : '/media/reel-loop-wide.mp4');
+      }, 1500);
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('load', start);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!src) return;
+    if (paused) ref.current.pause();
+    else ref.current.play().catch(() => {}); // blocked, so the photo stays
+  }, [src, paused]);
+
+  if (!src) return null;
   return (
-    <svg
-      width="80"
-      height="80"
-      viewBox="0 0 80 80"
-      fill="none"
+    <video
+      ref={ref}
+      className="hero-video"
+      src={src}
+      muted
+      loop
+      playsInline
+      disablePictureInPicture
+      onPlaying={onPlaying}
+      onTimeUpdate={(e) => onTitles(src.includes('wide') && e.target.currentTime < TITLES_END)}
+      style={{ opacity: visible ? 1 : 0 }}
       aria-hidden="true"
-      style={{
-        position: 'absolute',
-        ...(isBottom ? { bottom: '1.5rem' } : { top: '5.5rem' }),
-        ...(isRight  ? { right: '1.5rem'  } : { left: '1.5rem' }),
-        opacity: 0.18,
-        transform: `rotate(${isRight ? (isBottom ? 180 : 90) : isBottom ? 270 : 0}deg)`,
-        pointerEvents: 'none',
-      }}
-    >
-      <path d="M0 0 L40 0 L40 2 L2 2 L2 40 L0 40 Z" fill="var(--saffron)" />
-      <circle cx="40" cy="40" r="12" stroke="var(--gold)" strokeWidth="0.8" opacity="0.6" />
-      <circle cx="40" cy="40" r="6"  stroke="var(--crimson)" strokeWidth="0.7" opacity="0.5" />
-      {[0, 90, 180, 270].map((a) => {
-        const r = (a * Math.PI) / 180;
-        return (
-          <circle
-            key={a}
-            cx={40 + 12 * Math.cos(r)}
-            cy={40 + 12 * Math.sin(r)}
-            r="1.8"
-            fill="var(--saffron)"
-            opacity="0.7"
-          />
-        );
-      })}
-    </svg>
+      tabIndex={-1}
+    />
   );
 }
 
-// ── Animated scroll indicator ─────────────────────────────────
-function ScrollIndicator() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: -8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 2.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      style={{
-        position: 'absolute',
-        bottom: '2.5rem',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: '0.4rem',
-      }}
-      className="hero-scroll"
-      aria-hidden="true"
-    >
-      <span
-        style={{
-          fontFamily: 'var(--font-body)',
-          fontSize: 'var(--text-xs)',
-          letterSpacing: '0.22em',
-          textTransform: 'uppercase',
-          color: 'rgba(247,240,230,0.45)',
-          paddingLeft: '0.22em', // Offset letter-spacing for center alignment
-        }}
-      >
-        scroll
-      </span>
+function ShowreelDialog({ open, onClose }) {
+  const ref = useRef(null);
 
-      <div
-        style={{
-          width: '1px',
-          height: '48px',
-          background: 'linear-gradient(to bottom, rgba(232,132,26,0.6), transparent)',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        <motion.div
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            background: 'var(--saffron)',
-            height: '30%',
-          }}
-          animate={{ y: [0, 32] }}
-          transition={{
-            duration: 1.5,
-            repeat: Infinity,
-            ease: "easeInOut",
-            repeatDelay: 0.2,
-          }}
-        />
-      </div>
-    </motion.div>
+  useEffect(() => {
+    if (!open) return undefined;
+    ref.current.showModal();
+    document.documentElement.style.overflow = 'hidden';
+    return () => { document.documentElement.style.overflow = ''; };
+  }, [open]);
+
+  return (
+    <dialog
+      ref={ref}
+      className="showreel-dialog native-cursor"
+      aria-label="Showreel"
+      data-lenis-prevent
+      onClose={onClose}
+      onClick={(e) => { if (e.target === ref.current) ref.current.close(); }}
+    >
+      {open && (
+        <div className="showreel-inner">
+          <button type="button" className="showreel-close" onClick={() => ref.current.close()}>
+            <X size={18} aria-hidden="true" /> Close
+          </button>
+          <div className="showreel-frame">
+            <video src="/media/showreel.mp4" controls autoPlay playsInline aria-label="Tapan Vyas showreel" />
+          </div>
+        </div>
+      )}
+    </dialog>
   );
 }
 
-// ── Main HeroSection ──────────────────────────────────────────
-export default function HeroSection({
-  videoUrl     = '',   // leave empty until you have a real URL — pass a YouTube link to enable
-  name         = 'Tapan Vyas',
-  tagline      = 'Crafting Stories Through Light and Motion.',
-}) {
-  const [videoReady, setVideoReady] = useState(false);
-  const playerRef                   = useRef(null);
+export default function HeroSection() {
+  const sectionRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [titles, setTitles] = useState(false);
+  const showingTitles = playing && titles && !paused;
+  const [offscreen, setOffscreen] = useState(false);
+  const [watching, setWatching] = useState(false);
+  const handlePlaying = React.useCallback(() => setPlaying(true), []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setOffscreen(!entry.isIntersecting));
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section className="hero-section" aria-label="Hero">
-      {/* ── Left Content (Text & Buttons) ── */}
+    <section ref={sectionRef} className="hero-section" aria-label="Introduction">
+      <img
+        className="hero-photo"
+        src="/media/hero-1200.webp"
+        srcSet={PHOTO_WIDTHS.map((w) => `/media/hero-${w}.webp ${w}w`).join(', ')}
+        sizes="(max-width: 768px) 110vw, 100vw"
+        width="1920"
+        height="1280"
+        alt="Tapan Vyas directing on a film set, camera tripod in the background"
+        fetchPriority="high"
+        style={{ opacity: playing ? 0 : 1 }}
+      />
+      <BackgroundReel paused={paused || offscreen || watching} visible={playing} onPlaying={handlePlaying} onTitles={setTitles} />
+      <div className={`hero-shade${showingTitles ? ' is-light' : ''}`} aria-hidden="true" />
+
       <div className="hero-content">
-        <div className="hero-text-wrapper">
+        <div className={`hero-name${showingTitles ? ' is-hidden' : ''}`}>
           <p className="hero-eyebrow">Cinematographer · Director · Producer</p>
-          <h1 className="hero-title">{name}</h1>
-
-          {/* Saffron → crimson → teal gradient rule */}
-          <div className="hero-divider" aria-hidden="true" />
-
-          {/* Tagline */}
-          <p className="hero-tagline">{tagline}</p>
-
-          {/* CTA buttons */}
-          <div className="hero-buttons">
-            <Link
-              to="/portfolio"
-              className="btn-primary"
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'var(--saffron-dim)';
-                e.currentTarget.style.color = 'var(--white)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'var(--saffron)';
-                e.currentTarget.style.color = 'var(--black)';
-              }}
-            >
-              View Work
-            </Link>
-            <Link
-              to="/contact"
-              className="btn-secondary"
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'var(--black)';
-                e.currentTarget.style.color = 'var(--white)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'transparent';
-                e.currentTarget.style.color = 'var(--white)';
-              }}
-            >
-              Get in Touch
-            </Link>
-          </div>
+          <h1 className="hero-title">Tapan Vyas</h1>
+          <p className="hero-tagline">Crafting Stories Through Light and Motion.</p>
+        </div>
+        <div className="hero-buttons">
+          <button type="button" className="hero-btn hero-btn-primary" onClick={() => setWatching(true)}>
+            <Play size={14} fill="currentColor" aria-hidden="true" /> Watch Showreel
+          </button>
+          <Link to="/portfolio" className="hero-btn">View Work</Link>
         </div>
       </div>
 
-      {/* ── Right Media (Video/Image) ── */}
-      <div className="hero-media">
-        <div className="hero-media-inner">
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: 'var(--black)',
-              zIndex: 0,
-            }}
+      <div className="hero-strip">
+        <ul>
+          {FILMS.map(({ slug, title }) => (
+            <li key={slug}><Link to={`/portfolio/${slug}`}>{title}</Link></li>
+          ))}
+        </ul>
+        {playing && (
+          <button
+            type="button"
+            className="hero-pause"
+            onClick={() => setPaused((p) => !p)}
+            aria-label={paused ? 'Play background video' : 'Pause background video'}
           >
-            <img
-              src={mediaSrc('/image.webp')}
-              srcSet={mediaSrcSet('/image.webp')}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              width="960"
-              height="640"
-              alt="Tapan Vyas directing on a film set, camera tripod in the background"
-              fetchPriority="high"
-              loading="eager"
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                zIndex: 0,
-              }}
-            />
-            {/* Only mount YouTube embed when a real URL is provided */}
-            {videoUrl && (
-              <YouTubeEmbed
-                url={videoUrl}
-                playing
-                loop
-                muted
-                controls={false}
-                onReady={() => setVideoReady(true)}
-                style={{
-                  opacity: videoReady ? 1 : 0,
-                  transition: 'opacity 1s ease',
-                  transform: 'scale(1.05)',
-                }}
-              />
-            )}
-          </div>
-
-          {/* Gradient overlay to soften edge on desktop */}
-          <div
-            aria-hidden="true"
-            className="hero-media-gradient"
-          />
-
-          {/* Corner rangoli ornaments */}
-          <div style={{ position: 'absolute', inset: 0, zIndex: 2, pointerEvents: 'none' }}>
-            <CornerOrnament position="top-left"     />
-            <CornerOrnament position="top-right"    />
-            <CornerOrnament position="bottom-left"  />
-            <CornerOrnament position="bottom-right" />
-          </div>
-        </div>
+            {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+          </button>
+        )}
       </div>
 
+      <ShowreelDialog open={watching} onClose={() => setWatching(false)} />
 
-
-      {/* ── Scroll indicator ── */}
-      <ScrollIndicator />
-
-      {/* ── CSS Styles ── */}
       <style>{`
         .hero-section {
           position: relative;
-          width: 100%;
-          min-height: 100dvh;
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          background: var(--black);
+          min-height: 100svh;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
           overflow: hidden;
+          background: #14110c;
+          color: #f7f0e6;
         }
-
-        .hero-text-wrapper > * {
-          animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        .hero-photo {
+          position: absolute;
+          top: 0;
+          right: 0;
+          width: 72%;
+          height: 100%;
+          object-fit: cover;
+          object-position: 50% 30%;
+          mask-image: linear-gradient(90deg, transparent, #000 45%);
+          -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
+          transition: opacity 1.2s ease;
         }
-        .hero-text-wrapper > :nth-child(n + 3) { animation-delay: 0.12s; }
-        .hero-text-wrapper > :nth-child(n + 5) { animation-delay: 0.24s; }
+        .hero-video {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          pointer-events: none;
+          transition: opacity 1.2s ease;
+        }
+        .hero-shade {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background:
+            linear-gradient(0deg, rgba(20,17,12,0.92) 0%, rgba(20,17,12,0.35) 32%, transparent 60%),
+            linear-gradient(90deg, rgba(20,17,12,0.78) 0%, rgba(20,17,12,0.45) 40%, transparent 72%);
+        }
+        .hero-content,
+        .hero-strip {
+          position: relative;
+          padding-inline: clamp(1.5rem, 5vw, 5rem);
+        }
+        .hero-content { padding-top: 6rem; padding-bottom: clamp(2rem, 5vh, 3.5rem); }
+        .hero-content > * { animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+        .hero-content > :nth-child(n + 2) { animation-delay: 0.12s; }
+        .hero-shade { transition: opacity 0.8s ease; }
+        .hero-shade.is-light { opacity: 0.4; }
+        .hero-name { transition: opacity 0.8s ease; }
+        .hero-name.is-hidden { opacity: 0; }
         /* After the aperture intro, wait for the blades to clear. */
-        .intro .hero-text-wrapper > * { animation-delay: 0.75s; }
+        .intro .hero-content > * { animation-delay: 0.75s; }
         @keyframes hero-rise {
           from { opacity: 0; transform: translateY(24px); }
         }
-
-        .hero-content {
-          position: relative;
-          z-index: 3;
-          display: flex;
-          align-items: center;
-          justify-content: flex-start;
-          text-align: left;
-          width: 100%;
-          padding: clamp(2rem, 5vw, 6rem);
-        }
-
-        .hero-text-wrapper {
-          max-width: 600px;
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
-        }
-
-        .hero-media {
-          position: relative;
-          width: 100%;
-          height: 100%;
-          z-index: 1;
-        }
-
-        .hero-media-inner {
-          position: absolute;
-          inset: 0;
-          overflow: hidden;
-        }
-
-        .hero-media-gradient {
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(90deg, var(--black) 0%, transparent 40%);
-          z-index: 1;
-        }
-
         .hero-eyebrow {
+          max-width: none;
+          margin-bottom: 1rem;
           font-size: var(--text-xs);
-          font-weight: 400;
           letter-spacing: 0.18em;
           text-transform: uppercase;
-          color: var(--saffron);
-          margin-bottom: 1rem;
+          color: #f5a94e;
+          text-shadow: 0 1px 10px rgba(20,17,12,0.8);
         }
-
         .hero-title {
           font-family: var(--font-display);
-          font-size: var(--text-hero);
+          font-size: clamp(3.4rem, 11.5vw, 11rem);
           font-weight: 300;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          line-height: 1;
-          color: var(--white);
-          padding-left: 0.08em;
+          letter-spacing: 0.02em;
+          line-height: 0.92;
+          text-shadow: 0 2px 28px rgba(20,17,12,0.55);
+          color: #f7f0e6;
+          margin-left: -0.04em;
         }
-
-        .hero-divider {
-          width: 100%;
-          max-width: 400px;
-          height: 1px;
-          background: linear-gradient(90deg, transparent, var(--saffron), var(--crimson), var(--teal), transparent);
-          margin: 1.4rem 0;
-          transform-origin: center;
-        }
-
         .hero-tagline {
-          font-family: var(--font-body);
+          margin-top: clamp(1.4rem, 2.6vw, 2.6rem);
           font-size: var(--text-lg);
           font-weight: 300;
-          letter-spacing: 0.06em;
-          color: var(--white);
-          margin-bottom: 0.4rem;
+          letter-spacing: 0.03em;
+          color: #f7f0e6;
         }
-
-        .hero-tagline-hindi {
-          font-family: var(--font-devanagari);
-          font-size: var(--text-base);
-          color: var(--saffron);
-          opacity: 0.8;
-          letter-spacing: 0.08em;
-        }
-
-        .hero-buttons {
-          margin-top: 2.5rem;
-          display: flex;
-          gap: 1rem;
-          justify-content: flex-start;
-          flex-wrap: wrap;
-        }
-
-        .btn-primary {
-          font-family: var(--font-body);
-          font-size: var(--text-sm);
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-          color: var(--black);
-          background: var(--saffron);
-          border: 1px solid var(--saffron);
-          padding: 0.65rem 1.8rem;
-          text-decoration: none;
-          transition: background 220ms ease, color 220ms ease;
-        }
-
-        .btn-secondary {
-          font-family: var(--font-body);
-          font-size: var(--text-sm);
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-          color: var(--white);
+        .hero-buttons { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
+        .hero-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.6rem;
+          min-height: 46px;
+          padding: 0 1.7rem;
+          border: 1px solid rgba(247,240,230,0.55);
           background: transparent;
-          border: 1px solid var(--saffron);
-          padding: 0.65rem 1.8rem;
+          color: #f7f0e6;
+          font-family: var(--font-body);
+          font-size: var(--text-sm);
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
           text-decoration: none;
-          transition: border-color 220ms ease, color 220ms ease, background 220ms ease;
+          transition: background 220ms ease, color 220ms ease, border-color 220ms ease;
         }
+        .hero-btn:hover { background: #f7f0e6; border-color: #f7f0e6; color: #14110c; }
+        .hero-btn-primary { background: #a65200; border-color: #a65200; }
+        .hero-strip {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+          min-height: 64px;
+          border-top: 1px solid rgba(247,240,230,0.16);
+        }
+        .hero-strip ul { display: flex; flex-wrap: wrap; column-gap: clamp(1.4rem, 3.5vw, 3.2rem); margin: 0; padding: 0; list-style: none; }
+        .hero-strip a {
+          display: inline-block;
+          padding-block: 0.6rem;
+          font-family: var(--font-display);
+          font-size: var(--text-md);
+          color: rgba(247,240,230,0.82);
+          text-decoration: none;
+          transition: color 200ms ease;
+        }
+        .hero-strip a:hover { color: #f5a94e; }
+        .hero-pause {
+          flex: none;
+          display: grid;
+          place-items: center;
+          width: 40px;
+          height: 40px;
+          border: 1px solid rgba(247,240,230,0.35);
+          border-radius: 50%;
+          background: transparent;
+          color: #f7f0e6;
+        }
+        .hero-section :focus-visible { outline: 2px solid #f5a94e; outline-offset: 3px; }
 
-        .btn-secondary:hover {
-          background: var(--black);
-          color: var(--white);
+        .showreel-dialog {
+          width: 100vw;
+          height: 100dvh;
+          max-width: none;
+          max-height: none;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          background: rgba(10,8,6,0.95);
+        }
+        .showreel-dialog[open] { display: grid; place-items: center; }
+        .showreel-inner { width: min(100vw, 150dvh); }
+        .showreel-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+        .showreel-frame video { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .showreel-close {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          min-height: 44px;
+          padding-inline: 1.1rem;
+          margin-left: auto;
+          border: 0;
+          background: none;
+          color: #f7f0e6;
+          font-family: var(--font-body);
+          font-size: var(--text-sm);
         }
 
         @media (max-width: 768px) {
-          .hero-section {
-            grid-template-columns: 1fr;
-            grid-template-rows: auto 50vh;
-            height: auto;
-            overflow: visible;
-          }
-          .hero-scroll { display: none !important; }
-          .hero-content {
-            align-items: flex-start;
-            padding-top: 6rem;
-            padding-bottom: 4rem;
-            order: 2;
-          }
-          .hero-media {
-            order: 1;
-            min-height: 50vh;
-          }
-          .hero-media-gradient {
-            background: linear-gradient(0deg, var(--black) 0%, transparent 40%);
-          }
+          .hero-photo, .hero-video { inset: 4rem 0 auto; width: 100%; height: 62svh; }
+          .hero-photo { object-position: 58% 0; mask-image: none; -webkit-mask-image: none; }
+          .hero-shade { background: linear-gradient(0deg, #14110c 36%, rgba(20,17,12,0.68) 53%, transparent 76%); }
+          .hero-content { padding-top: 42svh; padding-bottom: 1.6rem; }
+          .hero-strip { padding-block: 0.6rem; }
         }
       `}</style>
     </section>

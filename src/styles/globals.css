@@ -67,7 +67,7 @@
   --font-body: 'DM Sans', system-ui, sans-serif;
 
   /* Font Scales (fluid) */
-  --text-xs: clamp(0.65rem, 1vw, 0.75rem);
+  --text-xs: clamp(0.72rem, 1vw, 0.75rem);
   --text-sm: clamp(0.8rem, 1.5vw, 0.875rem);
   --text-base: clamp(0.9rem, 2vw, 1rem);
   --text-md: clamp(1rem, 2.5vw, 1.125rem);
@@ -119,7 +119,7 @@
   --glow-teal: 0 0 40px rgba(26, 122, 138, 0.2);
 
   /* Navbar backgrounds (dark mode defaults) */
-  --nav-bg-top: rgba(6, 5, 10, 0.6);
+  --nav-bg-top: rgba(6, 5, 10, 0.94);
   --nav-bg-scrolled: rgba(6, 5, 10, 0.92);
   --nav-border: rgba(200, 169, 110, 0.12);
 }
@@ -139,8 +139,8 @@
   --white-muted: #534535;
 
   /* Accents — richer, deeper, fully saturated */
-  --saffron: #b85c00;
-  --saffron-light: #d97000;
+  --saffron: #a65200;
+  --saffron-light: #a65200;
   --saffron-dim: #7a3c00;
   --crimson: #8b0a1e;
   --crimson-light: #b01428;
@@ -149,7 +149,7 @@
   --teal-light: #177a8e;
   --teal-dim: #083848;
   --gold: #7c5a20;
-  --gold-light: #a07830;
+  --gold-light: #7c5a20;
   --gold-dim: #503a10;
 
   /* Ornamental borders — clearly visible */
@@ -160,7 +160,7 @@
   --glow-teal: 0 0 32px rgba(14, 90, 106, 0.2);
 
   /* Navbar-specific backgrounds (light mode) */
-  --nav-bg-top: rgba(245, 238, 226, 0.82);
+  --nav-bg-top: rgba(245, 238, 226, 0.94);
   --nav-bg-scrolled: rgba(236, 228, 212, 0.97);
   --nav-border: rgba(124, 90, 32, 0.3);
 }
@@ -207,6 +207,15 @@ body {
   select,
   label {
     cursor: none;
+  }
+
+  .native-cursor,
+  .native-cursor * {
+    cursor: auto;
+  }
+
+  .native-cursor button {
+    cursor: pointer;
   }
 }
 

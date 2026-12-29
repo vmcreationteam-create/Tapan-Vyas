@@ -40,6 +40,23 @@ async function share(src) {
     .toFile(`public${shareImage(src)}`);
 }
 
+// The set photo is only 960px wide. Clean it, enlarge it and restore edge
+// contrast so it holds up across a full-screen hero.
+async function hero() {
+  const large = await sharp('public/image.webp')
+    .median(3)
+    .resize({ width: 1920, kernel: 'lanczos3' })
+    .sharpen({ sigma: 1.6, m1: 0.4, m2: 2.2 })
+    .linear(1.06, -8)
+    .toBuffer();
+  await Promise.all(
+    [800, 1200, 1920].map((width) =>
+      sharp(large).resize({ width }).webp({ quality: 74 }).toFile(`public/media/hero-${width}.webp`)
+    )
+  );
+}
+
+await hero();
 await Promise.all([...posters, ...photos].map(resize));
 await Promise.all([...posters, '/image.webp'].map(share));
 console.log(`Wrote ${posters.length + photos.length} images to public/media`);

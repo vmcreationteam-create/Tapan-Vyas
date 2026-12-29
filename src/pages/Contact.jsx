@@ -31,8 +31,10 @@ const ICON_MAP = {
   vimeo: VimeoIcon,
 };
 
+const PROJECT_TYPES = ['Feature film', 'Web series', 'Short film', 'Commercial or brand film', 'Music video', 'Something else'];
+
 // ── Form field ────────────────────────────────────────────────
-function Field({ label, name, type = 'text', multiline = false, required = false, value, onChange, error }) {
+function Field({ label, name, type = 'text', multiline = false, options, required = false, value, onChange, error }) {
   const [focused, setFocused] = useState(false);
 
   const borderColor = error
@@ -88,7 +90,20 @@ function Field({ label, name, type = 'text', multiline = false, required = false
         )}
       </label>
 
-      {multiline ? (
+      {options ? (
+        <select
+          id={name}
+          name={name}
+          value={value}
+          onChange={onChange}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          style={{ ...baseStyle, WebkitAppearance: 'auto', color: value ? 'var(--white)' : 'var(--white-muted)' }}
+        >
+          <option value="">Choose one</option>
+          {options.map((option) => <option key={option}>{option}</option>)}
+        </select>
+      ) : multiline ? (
         <textarea
           id={name}
           name={name}
@@ -137,7 +152,7 @@ function Field({ label, name, type = 'text', multiline = false, required = false
 
 // ── Page ─────────────────────────────────────────────────────
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', projectType: '', subject: '', message: '' });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -187,6 +202,10 @@ export default function Contact() {
     setSending(true);
     setErrors({});
 
+    // The script only knows "subject", so the project type travels inside it.
+    const subject = [form.projectType, form.subject.trim()].filter(Boolean).join(': ');
+    const mailto = `mailto:${contactInfo.email}?subject=${encodeURIComponent(subject || 'Project Enquiry')}&body=${encodeURIComponent(`Name: ${form.name}\n\n${form.message}`)}`;
+
     // Retrieve Google Apps Script URL from environment variables or hardcoded string
     const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycbybXwC3mz1dJVFDqmjAyc6tsGojrFZXyW5mYLygP3Vmq3jK7rdJnyIysJx3TflC-xoUew/exec';
 
@@ -199,7 +218,7 @@ export default function Contact() {
           headers: {
             'Content-Type': 'text/plain;charset=utf-8',
           },
-          body: JSON.stringify(form),
+          body: JSON.stringify({ name: form.name, email: form.email, subject, message: form.message }),
         });
 
         if (res.ok) {
@@ -215,11 +234,11 @@ export default function Contact() {
       } catch (err) {
         console.error('Apps Script submission error:', err);
         // Fallback to mailto link if submission fails
-        window.location.href = `mailto:${contactInfo.email}?subject=${encodeURIComponent(form.subject || 'Project Enquiry')}&body=${encodeURIComponent(`Name: ${form.name}\n\n${form.message}`)}`;
+        window.location.href = mailto;
       }
     } else {
       // Default mailto fallback if script URL is not configured
-      window.location.href = `mailto:${contactInfo.email}?subject=${encodeURIComponent(form.subject || 'Project Enquiry')}&body=${encodeURIComponent(`Name: ${form.name}\n\n${form.message}`)}`;
+      window.location.href = mailto;
     }
 
     setSending(false);
@@ -412,6 +431,13 @@ export default function Contact() {
                 value={form.email}
                 onChange={handleChange}
                 error={errors.email}
+              />
+              <Field
+                label="Project type"
+                name="projectType"
+                options={PROJECT_TYPES}
+                value={form.projectType}
+                onChange={handleChange}
               />
               <Field
                 label="Subject"

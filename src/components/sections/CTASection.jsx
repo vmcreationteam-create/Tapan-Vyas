@@ -99,14 +99,14 @@ export default function CTASection() {
         .cta-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
         .cta-links a {
           padding: 0.9rem 2.2rem;
-          border: 1px solid #b85c00;
+          border: 1px solid #a65200;
           color: #fff;
           font-size: var(--text-sm);
           letter-spacing: 0.14em;
           text-transform: uppercase;
           transition: background 220ms ease, border-color 220ms ease;
         }
-        .cta-primary { background: #b85c00; }
+        .cta-primary { background: #a65200; }
         .cta-links .cta-secondary { border-color: rgba(247, 240, 230, 0.4); }
         .cta-primary:hover { background: #8b0a1e; border-color: #8b0a1e; }
         .cta-links .cta-secondary:hover { background: rgba(247, 240, 230, 0.12); border-color: #f7f0e6; }

@@ -173,31 +173,6 @@ function MobileMenu({ isOpen, onClose }) {
               </motion.div>
             ))}
           </motion.nav>
-
-          {/* Bottom ornament + theme toggle in mobile menu */}
-          <div
-            style={{
-              position: 'absolute',
-              bottom: '2rem',
-              left: '2rem',
-              right: '2rem',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <span
-              style={{
-                fontFamily: 'var(--font-devanagari)',
-                fontSize: '1.5rem',
-                color: 'var(--saffron)',
-                opacity: 0.3,
-                letterSpacing: '0.5em',
-              }}
-            >
-              ॐ
-            </span>
-          </div>
         </motion.div>
       )}
     </AnimatePresence>

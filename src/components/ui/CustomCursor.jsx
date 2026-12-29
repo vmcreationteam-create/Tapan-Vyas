@@ -21,9 +21,14 @@ export default function CustomCursor() {
     const moveTo = (x, y) => {
       if (cursorRef.current) cursorRef.current.style.transform = `translate(${x - 16}px, ${y - 16}px)`;
     };
-    const onMove = (e) => moveTo(e.clientX, e.clientY);
+    // Videos and embeds show the normal cursor, so ours steps aside.
+    const onMove = (e) => {
+      if (e.target.closest?.('.native-cursor, iframe')) moveTo(-200, -200);
+      else moveTo(e.clientX, e.clientY);
+    };
 
     const onOver = (e) => {
+      onMove(e);
       const el = e.target.closest(
         'a, button, [role="button"], input, textarea, select, label, [tabindex]'
       );
@@ -134,7 +139,7 @@ export default function CustomCursor() {
       </svg>
 
       {/* Hide default cursor globally */}
-      <style>{`@media (hover: hover) and (pointer: fine) { * { cursor: none !important; } }`}</style>
+      <style>{`@media (hover: hover) and (pointer: fine) { *:not(.native-cursor, .native-cursor *) { cursor: none !important; } }`}</style>
     </>
   );
 }

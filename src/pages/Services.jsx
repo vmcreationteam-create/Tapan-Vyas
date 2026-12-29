@@ -152,7 +152,7 @@ function ServicePanel({ service, index, accent, totalPanels }) {
         <p style={{
           fontFamily: 'var(--font-body)', fontSize: 'var(--text-xs)',
           letterSpacing: '0.08em', color: accent.primary,
-          opacity: 0.65, marginTop: '1.4rem', fontStyle: 'italic'
+          marginTop: '1.4rem', fontStyle: 'italic'
         }}>
           {service.shortDesc}
         </p>
@@ -350,7 +350,6 @@ export default function Services() {
               fontFamily: 'var(--font-body)', fontSize: 'var(--text-xs)',
               letterSpacing: '0.16em', textTransform: 'uppercase',
               color: 'var(--white-dim)', marginLeft: '10px',
-              opacity: 0.65,
             }}> Scroll down to explore</span>
             <svg width="22" height="9" viewBox="0 0 22 9" fill="none">
               <path d="M0 4.5h20M16 1l4 3.5-4 3.5" stroke="var(--saffron)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"/>

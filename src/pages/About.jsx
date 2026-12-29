@@ -135,7 +135,7 @@ function BioSection() {
           lineHeight: 1.85,
         }}
       >
-        Trained in cinematography at Film and Television Institute of India, Pune, and graduated in Chemical Engineering, I carry both the poetry of images and the precision of science. Over 20+ years, done 35+ feature films and 100+ business films.
+        Trained in cinematography at Film and Television Institute of India, Pune, and graduated in Chemical Engineering, I carry both the poetry of images and the precision of science. In more than 20 years, I have worked on 35+ feature films and 100+ business films.
       </p>
 
       <p
@@ -268,21 +268,16 @@ function ShowreelSection() {
                 borderRadius: '4px',
               }}
             >
-              <iframe
-                src="https://player.vimeo.com/video/1193650792?title=0&byline=0&portrait=0&dnt=1"
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: '100%',
-                  height: '100%',
-                }}
-                title="Tapan Vyas showreel"
-                loading="lazy"
-                frameBorder="0"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-              ></iframe>
+              <video
+                className="native-cursor"
+                src="/media/showreel.mp4"
+                poster="/media/showreel-poster.webp"
+                controls
+                playsInline
+                preload="none"
+                aria-label="Tapan Vyas showreel"
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', background: '#000' }}
+              />
             </div>
           </div>
         </div>
