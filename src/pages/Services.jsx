@@ -60,7 +60,7 @@ function TypewriterText({ text }) {
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {text.split(' ').map((word, i) => (
-          <span key={i} className="tw-char" style={{ opacity: 0 }}>{word} </span>
+          <span key={i} className="tw-char">{word} </span>
         ))}
       </span>
     </>
@@ -68,7 +68,7 @@ function TypewriterText({ text }) {
 }
 
 // ── Single panel ──────────────────────────────────────────────
-function ServicePanel({ service, index, accent, totalPanels }) {
+function ServicePanel({ service, index, accent }) {
   const Icon = ICONS[service.icon] || ICONS.film;
 
   return (
@@ -169,33 +169,9 @@ function ServicePanel({ service, index, accent, totalPanels }) {
 }
 
 // ── Progress bar ──────────────────────────────────────────────
-function ProgressBar({ wrapperRef }) {
-  const barRef = useRef(null);
-  useEffect(() => {
-    if (!barRef.current || !wrapperRef.current) return;
-    const scrollDist = (services.length - 1) * window.innerWidth * 0.25;
-
-    const ctx = gsap.context(() => {
-      gsap.to(barRef.current, {
-        scaleX: 1, ease: 'none',
-        scrollTrigger: {
-          trigger: wrapperRef.current,
-          start: 'top 64px', // matching the fixed header height
-          end: () => `+=${scrollDist}`,
-          scrub: true,
-        },
-      });
-    });
-    const refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 100);
-
-    return () => {
-      clearTimeout(refreshTimer);
-      ctx.revert();
-    };
-  }, []);
-
+function ProgressBar({ barRef }) {
   return (
-    <div style={{
+    <div className="services-progress" style={{
       position: 'fixed', bottom: 0, left: 0, right: 0,
       height: '2px', background: 'rgba(200,169,110,0.07)', zIndex: 300,
     }} aria-hidden="true">
@@ -210,116 +186,44 @@ function ProgressBar({ wrapperRef }) {
 
 // ── Page ─────────────────────────────────────────────────────
 export default function Services() {
-  const wrapperRef = useRef(null);
   const trackRef   = useRef(null);
   const sectionRef = useRef(null);
-  const flashRef   = useRef(null);
-
-  function doFlash(color) {
-    const el = flashRef.current;
-    if (!el) return;
-    gsap.killTweensOf(el);
-    gsap.set(el, { backgroundColor: color, opacity: 0 });
-    gsap.to(el, {
-      opacity: 0.14, duration: 0.1, ease: 'power1.out',
-      onComplete: () => gsap.to(el, { opacity: 0, duration: 0.3, ease: 'power1.in' }),
-    });
-  }
+  const barRef     = useRef(null);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) { gsap.set('.tw-char', { opacity: 1 }); return; }
-
-    const ctx = gsap.context(() => {
-      const panels     = gsap.utils.toArray('.service-panel');
-      const n          = panels.length;
-      if (n < 1) return;
-
-      const scrollDist = (n - 1) * window.innerWidth * 0.25;
-
-      // ── 1. Master timeline — drives track.x ──────────────
-      // Using a timeline pinned to sectionRef gives GSAP full
-      // control of the x value; Lenis only handles the wheel
-      // -> scroll position mapping which GSAP then reads via scrub.
-      const masterTl = gsap.timeline({
+    // Phones, short screens and reduced motion get the stacked layout from the CSS below.
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 769px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)', () => {
+      const panels = gsap.utils.toArray('.service-panel', trackRef.current);
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
         scrollTrigger: {
-          trigger:   sectionRef.current,
-          start:     'top top',
-          end:       () => `+=${scrollDist}`,
-          scrub:     true,           // tied perfectly to Lenis, no extra delay
-          pin:       true,
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: () => `+=${window.innerHeight * 2}`,
+          scrub: true,
+          pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
 
-      masterTl.to(trackRef.current, {
-        x: -(n - 1) * window.innerWidth,
-        ease: 'none',
-        duration: n - 1,
+      // Each service holds still to be read, then the next one slides in.
+      panels.slice(1).forEach((panel, i) => {
+        tl.to(trackRef.current, { x: () => -(i + 1) * window.innerWidth, duration: 1, ease: 'power1.inOut' }, '+=0.5')
+          .fromTo(panel.querySelectorAll('.tw-char'), { opacity: 0 }, { opacity: 1, duration: 0.1, stagger: { amount: 0.45 } }, '<0.4');
       });
-
-      // passing masterTl to containerAnimation
-
-      // ── 2. Typewriter per panel via containerAnimation ────
-      // containerAnimation tells GSAP to use mainST's scroll
-      // position as the driving input instead of the window scroll,
-      // so the chars scrub correctly inside the pinned section.
-      panels.forEach((panel, i) => {
-        const chars = panel.querySelectorAll('.tw-char');
-        if (!chars.length) return;
-
-        // Each panel occupies 1/(n-1) of the total timeline duration.
-        // Start typewriter 10% into the panel, finish at 80%.
-        const panelDur  = 1 / (n - 1);           // duration per panel in tl units
-        const twStart   = i * panelDur + panelDur * 0.08;
-        const twEnd     = i * panelDur + panelDur * 0.82;
-
-        gsap.fromTo(
-          chars,
-          { opacity: 0 },
-          {
-            opacity: 1,
-            stagger: { each: (twEnd - twStart) / chars.length },
-            ease: 'none',
-            duration: twEnd - twStart,
-            delay: twStart,
-            scrollTrigger: {
-              containerAnimation: masterTl,
-              trigger:  panel,
-              start:    'left 90%',
-              end:      'left 10%',
-              scrub:    true,
-            },
-          }
-        );
-      });
-
-      // ── 3. Flash transition at each panel boundary ────────
-      panels.forEach((panel, i) => {
-        if (i === 0) return;
-        const acc = ACCENTS[i % ACCENTS.length];
-
-        ScrollTrigger.create({
-          containerAnimation: masterTl,
-          trigger:  panel,
-          start:    'left 55%',
-          end:      'left 45%',
-          onEnter:      () => doFlash(acc.primary),
-          onEnterBack:  () => doFlash(ACCENTS[(i - 1) % ACCENTS.length].primary),
-        });
-      });
-
-    }, wrapperRef);
-
-    return () => ctx.revert();
+      tl.to({}, { duration: 0.4 });
+      tl.fromTo(barRef.current, { scaleX: 0 }, { scaleX: 1, duration: tl.duration() }, 0);
+    });
+    return () => mm.revert();
   }, []);
 
   return (
     <>
-      <ProgressBar wrapperRef={wrapperRef} />
+      <ProgressBar barRef={barRef} />
 
-      <div ref={wrapperRef} style={{ background: 'var(--black)',paddingTop: '4rem'}}>
+      <div style={{ background: 'var(--black)',paddingTop: '4rem'}}>
 
         {/* Top bar */}
         <motion.div
@@ -345,7 +249,7 @@ export default function Services() {
               color: 'var(--white)', textTransform: 'uppercase',
             }}>What I Do</h1>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }} aria-hidden="true">
+          <div className="services-hint" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }} aria-hidden="true">
             <span style={{
               fontFamily: 'var(--font-body)', fontSize: 'var(--text-xs)',
               letterSpacing: '0.16em', textTransform: 'uppercase',
@@ -357,21 +261,25 @@ export default function Services() {
           </div>
         </motion.div>
             
+        <style>{`
+          @media (max-width: 768px), (max-height: 559.98px), (prefers-reduced-motion: reduce) {
+            .services-pin, .services-track, .service-panel { height: auto !important; }
+            .services-pin { padding-top: 4rem; }
+            .services-track { flex-direction: column; width: 100% !important; }
+            .service-panel { width: 100% !important; padding-block: 4rem; }
+            .services-progress, .services-hint { display: none !important; }
+          }
+        `}</style>
+
         {/* Pinned section */}
         <div
           ref={sectionRef}
+          className="services-pin"
           style={{ height: '100dvh', overflow: 'hidden', position: 'relative' }}
           aria-label="Services"
         >
-          {/* Flash overlay */}
-          <div ref={flashRef} style={{
-            position: 'absolute', inset: 0, zIndex: 10,
-            pointerEvents: 'none', opacity: 0,
-            mixBlendMode: 'screen',
-          }} aria-hidden="true" />
-
           {/* Track */}
-          <div ref={trackRef} style={{
+          <div ref={trackRef} className="services-track" style={{
             display: 'flex', height: '100%',
             width: `${services.length * 100}vw`,
             willChange: 'transform',
@@ -382,7 +290,6 @@ export default function Services() {
                 service={service}
                 index={i}
                 accent={ACCENTS[i % ACCENTS.length]}
-                totalPanels={services.length}
               />
             ))}
           </div>

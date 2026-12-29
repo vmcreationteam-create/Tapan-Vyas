@@ -47,62 +47,31 @@ export default function StorytellingSection() {
   const panelRefs = useRef([]);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
-
-    const ctx = gsap.context(() => {
+    // Phones, short screens and reduced motion get the stacked layout from the CSS below.
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 769px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)', () => {
       const panels = panelRefs.current;
-      if (!panels.length || !trackRef.current) return;
-
-      // Pin the section and scrub panels horizontally
       const tl = gsap.timeline({
+        defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: () => `+=${window.innerHeight * 1}`,
-          scrub: 1,
+          end: () => `+=${window.innerHeight * 2}`,
+          scrub: true,
           pin: true,
           anticipatePin: 1,
+          invalidateOnRefresh: true,
         },
       });
 
-      // Use a fixed duration for track sliding so we can sync text animations
-      tl.to(trackRef.current, {
-        xPercent: -100 * (panels.length - 1) / panels.length,
-        ease: 'none',
-        duration: 1,
-      }, 0);
-
-      // Fade + slide text in per panel
-      panels.forEach((panel, i) => {
-        const textEl = panel.querySelector('.panel-text');
-        const mediaEl = panel.querySelector('.panel-media');
-        
-        // i=0 is centered at 0, i=1 at 0.5, i=2 at 1.0
-        const centerTime = i / (panels.length - 1);
-
-        if (i > 0) {
-          if (textEl) {
-            tl.fromTo(
-              textEl,
-              { opacity: 0, x: 40 },
-              { opacity: 1, x: 0, duration: 0.3, ease: 'power2.out' },
-              centerTime - 0.2 // Starts slightly before center
-            );
-          }
-          if (mediaEl) {
-            tl.fromTo(
-              mediaEl,
-              { opacity: 0, scale: 0.94 },
-              { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' },
-              centerTime - 0.2
-            );
-          }
-        }
+      // Each panel holds still to be read, then the next one slides in.
+      panels.slice(1).forEach((panel, i) => {
+        tl.to(trackRef.current, { x: () => -(i + 1) * window.innerWidth, duration: 1, ease: 'power1.inOut' }, '+=0.5')
+          .fromTo(panel.children, { opacity: 0 }, { opacity: 1, duration: 0.5 }, '<0.35');
       });
-    }, sectionRef);
-
-    return () => ctx.revert();
+      tl.to({}, { duration: 0.4 });
+    });
+    return () => mm.revert();
   }, []);
 
   return (
@@ -117,6 +86,12 @@ export default function StorytellingSection() {
       }}
       aria-label="Cinematic philosophy"
     >
+      {/* Title above the film strip */}
+      <div className="story-intro">
+        <p className="story-scene">A story in three scenes</p>
+        <h2>Behind the camera</h2>
+      </div>
+
       {/* Scrolling track */}
       <div
         ref={trackRef}
@@ -146,7 +121,9 @@ export default function StorytellingSection() {
           >
             {/* Left: text */}
             <div className="panel-text">
-
+              <p className="story-scene" style={{ color: panel.accent }}>
+                Scene {i + 1} of {PANELS.length}
+              </p>
 
               {/* English heading */}
               <h2
@@ -247,28 +224,86 @@ export default function StorytellingSection() {
         </svg>
       </div>
 
-      {/* Reduced-motion fallback — stacked vertical layout */}
       <style>{`
-        @media (prefers-reduced-motion: reduce) {
-          .story-section, .story-track, .story-panel { height: auto !important; }
-          .story-track { flex-direction: column; width: 100% !important; }
-          .story-panel { width: 100% !important; padding-block: 4rem !important; }
+        /* A strip of film: a tan band with punched holes, one frame per scene. */
+        .story-section { --film: #e6dbc6; }
+        .story-scene {
+          max-width: none;
+          margin-bottom: 0.9rem;
+          font-size: var(--text-xs);
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+        }
+        .story-intro .story-scene { color: var(--saffron-dim); }
+        .story-intro h2 { font-family: var(--font-display); font-weight: 300; line-height: 1.05; color: var(--white); }
+        .story-track { position: relative; background: var(--film); }
+        .story-track::before, .story-track::after { content: ''; position: absolute; }
+        .story-panel { background: var(--black); border-radius: 6px; }
+
+        /* Wide screens: the film runs sideways and its holes travel with it. */
+        @media (min-width: 769px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+          .story-section { display: flex; flex-direction: column; padding-top: 4rem; padding-bottom: 4.6rem; }
+          .story-intro {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding: 1.1rem clamp(1.5rem, 6vw, 5rem) 0.9rem;
+          }
+          .story-intro h2 { order: -1; font-size: var(--text-2xl); }
+          .story-intro .story-scene { margin: 0; }
+          .story-track { flex: 1; min-height: 0; height: auto !important; padding-block: 40px; }
+          .story-track::before, .story-track::after {
+            left: 0;
+            right: 0;
+            height: 18px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Crect x='6' y='1' width='24' height='16' rx='3' fill='%23faf6f0' stroke='%23c9b998'/%3E%3C/svg%3E") repeat-x;
+          }
+          .story-track::before { top: 11px; }
+          .story-track::after { bottom: 11px; }
+          .story-panel { width: calc(100vw - 20px) !important; margin-inline: 10px; }
+          .panel-media { height: 100% !important; min-height: 0 !important; padding-block: 1.5rem; }
+          .story-hint { bottom: 0.7rem !important; gap: 0.25rem !important; }
+        }
+
+        /* Phones, short screens and reduced motion: the same film runs downwards. */
+        @media (max-width: 768px), (max-height: 559.98px), (prefers-reduced-motion: reduce) {
+          .story-section { height: auto !important; }
+          .story-intro { padding: 3.5rem 1.5rem 1.6rem; }
+          .story-intro h2 { font-size: var(--text-4xl); }
+          .story-track { flex-direction: column; gap: 14px; width: 100% !important; height: auto !important; padding: 14px 34px; }
+          .story-track::before, .story-track::after {
+            top: 0;
+            bottom: 0;
+            width: 16px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='30'%3E%3Crect x='1' y='5' width='14' height='20' rx='3' fill='%23faf6f0' stroke='%23c9b998'/%3E%3C/svg%3E") repeat-y;
+          }
+          .story-track::before { left: 9px; }
+          .story-track::after { right: 9px; }
+          .story-panel { width: 100% !important; height: auto !important; padding: 0.8rem !important; }
           .story-hint { display: none !important; }
         }
         @media (max-width: 768px) {
-          .story-panel {
-            grid-template-columns: 1fr !important;
-            grid-template-rows: auto 1fr !important;
-            align-items: start !important;
-            padding-top: 6rem !important;
-            gap: 1.5rem !important;
-          }
-          .panel-media {
+          .story-panel { grid-template-columns: 1fr !important; gap: 1.2rem !important; padding-bottom: 1.8rem !important; }
+          .panel-text { padding-inline: 0.4rem; }
+          .panel-media { order: -1; height: auto !important; min-height: 0 !important; }
+          .panel-media img {
             height: auto !important;
-            min-height: 250px !important;
-            max-height: 50vh !important;
+            aspect-ratio: 4 / 3;
+            object-fit: cover !important;
+            object-position: 40% 50%;
           }
         }
+        /* Each frame lights up as it reaches the screen, like a projector. */
+        @supports (animation-timeline: view()) {
+          @media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+            .panel-media img {
+              animation: story-light linear both;
+              animation-timeline: view();
+              animation-range: entry 20% cover 38%;
+            }
+          }
+        }
+        @keyframes story-light { from { filter: brightness(0.35); } }
       `}</style>
     </section>
   );
