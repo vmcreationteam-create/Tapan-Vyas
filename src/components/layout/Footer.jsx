@@ -262,7 +262,7 @@ export default function Footer() {
               letterSpacing: '0.06em',
             }}
           >
-            © {year} Tapan Vyas. All rights reserved.
+            © <span suppressHydrationWarning>{year}</span> Tapan Vyas. All rights reserved.
           </p>
           {/* V&M Creations watermark logo */}
           <a

@@ -11,7 +11,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import SectionHeading from '../components/ui/SectionHeading';
 import ReelCard from '../components/reel/ReelCard';
 import { reels, reelCategories } from '../data/reels';
-import { useTitle } from '../hooks/useTitle';
 
 // ── Filter pill ───────────────────────────────────────────────
 function FilterPill({ label, active, onClick }) {
@@ -56,10 +55,6 @@ function FilterPill({ label, active, onClick }) {
 }
 
 export default function Portfolio() {
-    useTitle('Portfolio | Tapan Vyas — Cinematographer & Director of Photography', {
-        description:
-            'Browse the complete filmography of cinematographer Tapan Vyas — feature films, web series, commercials, and music videos shot as Director of Photography, including Love Ni Bhavai, Mijaaj, Lakiro, and Vahali.',
-    });
     const [activeCategory, setActiveCategory] = useState('All');
 
     const filtered = useMemo(
@@ -124,7 +119,7 @@ export default function Portfolio() {
                     }}
                     className="portfolio-grid"
                 >
-                    <AnimatePresence>
+                    <AnimatePresence initial={false}>
                         {filtered.map((reel, i) => (
                             <motion.div
                                 key={reel.slug || reel.title}
@@ -133,7 +128,7 @@ export default function Portfolio() {
                                 exit={{ opacity: 0, y: -20 }}
                                 transition={{
                                     duration: 0.3,
-                                    delay: i * 0.04,
+                                    delay: Math.min(i, 8) * 0.04,
                                     ease: "easeOut",
                                 }}
                             >

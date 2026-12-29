@@ -11,6 +11,7 @@
 import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { mediaSrc, mediaSrcSet } from '../../utils/media';
 
 import YouTubeEmbed from '../ui/YouTubeEmbed';
 
@@ -72,6 +73,7 @@ function ScrollIndicator() {
         alignItems: 'center',
         gap: '0.4rem',
       }}
+      className="hero-scroll"
       aria-hidden="true"
     >
       <span
@@ -132,44 +134,17 @@ export default function HeroSection({
       {/* ── Left Content (Text & Buttons) ── */}
       <div className="hero-content">
         <div className="hero-text-wrapper">
-          {/* Name */}
-          <div style={{ overflow: 'hidden' }}>
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="hero-title"
-            >
-              {name}
-            </motion.h1>
-          </div>
+          <p className="hero-eyebrow">Cinematographer · Director of Photography</p>
+          <h1 className="hero-title">{name}</h1>
 
           {/* Saffron → crimson → teal gradient rule */}
-          <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            animate={{ scaleX: 1, opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="hero-divider"
-            aria-hidden="true"
-          />
+          <div className="hero-divider" aria-hidden="true" />
 
           {/* Tagline */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="hero-tagline"
-          >
-            {tagline}
-          </motion.p>
+          <p className="hero-tagline">{tagline}</p>
 
           {/* CTA buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="hero-buttons"
-          >
+          <div className="hero-buttons">
             <Link
               to="/portfolio"
               className="btn-primary"
@@ -198,7 +173,7 @@ export default function HeroSection({
             >
               Get in Touch
             </Link>
-          </motion.div>
+          </div>
         </div>
       </div>
 
@@ -214,11 +189,14 @@ export default function HeroSection({
             }}
           >
             <img
-              src="/image.webp"
+              src={mediaSrc('/image.webp')}
+              srcSet={mediaSrcSet('/image.webp')}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              width="960"
+              height="640"
               alt="Tapan Vyas directing on a film set, camera tripod in the background"
               fetchPriority="high"
               loading="eager"
-              decoding="sync"
               style={{
                 position: 'absolute',
                 inset: 0,
@@ -279,6 +257,17 @@ export default function HeroSection({
           overflow: hidden;
         }
 
+        .hero-text-wrapper > * {
+          animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .hero-text-wrapper > :nth-child(n + 3) { animation-delay: 0.12s; }
+        .hero-text-wrapper > :nth-child(n + 5) { animation-delay: 0.24s; }
+        /* After the aperture intro, wait for the blades to clear. */
+        .intro .hero-text-wrapper > * { animation-delay: 0.75s; }
+        @keyframes hero-rise {
+          from { opacity: 0; transform: translateY(24px); }
+        }
+
         .hero-content {
           position: relative;
           z-index: 3;
@@ -318,12 +307,12 @@ export default function HeroSection({
         }
 
         .hero-eyebrow {
-          font-family: var(--font-devanagari);
-          font-size: var(--text-sm);
-          letter-spacing: 0.25em;
+          font-size: var(--text-xs);
+          font-weight: 400;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
           color: var(--saffron);
-          opacity: 0.75;
-          margin-bottom: 0.75rem;
+          margin-bottom: 1rem;
         }
 
         .hero-title {
@@ -409,6 +398,7 @@ export default function HeroSection({
             height: auto;
             overflow: visible;
           }
+          .hero-scroll { display: none !important; }
           .hero-content {
             align-items: flex-start;
             padding-top: 6rem;

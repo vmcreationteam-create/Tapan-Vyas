@@ -256,7 +256,7 @@ export default function Navbar() {
           {/* ── Logo / Wordmark ── */}
           <NavLink
             to="/"
-            aria-label="Home"
+            aria-label="Tapan Vyas, home"
             style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', textDecoration: 'none' }}
           >
             <RangoliMark size={28} />

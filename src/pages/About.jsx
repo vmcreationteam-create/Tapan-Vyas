@@ -14,7 +14,6 @@ import { Link } from 'react-router-dom';
 import SectionHeading from '../components/ui/SectionHeading';
 import LazyImage from '../utils/lazyImage';
 import useScrollReveal from '../hooks/useScrollReveal';
-import { useTitle } from '../hooks/useTitle';
 import { socialLinks } from '../data/socialLinks';
 
 
@@ -34,6 +33,8 @@ function Portrait() {
         src="/profile_picture.webp"
         alt="Tapan Vyas, Cinematographer"
         aspectRatio="3/4"
+        sizes="(max-width: 768px) 90vw, 480px"
+        eager
         haldi
         style={{ borderRadius: '2px' }}
       />
@@ -276,6 +277,8 @@ function ShowreelSection() {
                   width: '100%',
                   height: '100%',
                 }}
+                title="Tapan Vyas showreel"
+                loading="lazy"
                 frameBorder="0"
                 allow="autoplay; fullscreen; picture-in-picture"
                 allowFullScreen
@@ -303,12 +306,6 @@ function ShowreelSection() {
 
 // ── Page ─────────────────────────────────────────────────────
 export default function About() {
-  useTitle('About Tapan Vyas | Cinematographer & FTII Pune Alumnus', {
-    description:
-      'Tapan Vyas trained in cinematography at the Film and Television Institute of India (FTII), Pune. Over 20+ years he has shot 35+ feature films and 100+ business films, blending technical precision with visual storytelling.',
-  });
-  useScrollReveal();
-
   return (
     <div
       style={{

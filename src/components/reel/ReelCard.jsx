@@ -9,8 +9,8 @@
 //    index  {number}  — stagger index for entrance animation
 // ============================================================
 
-import React, { useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import VideoPlaceholder from '../ui/VideoPlaceholder';
 
@@ -23,14 +23,8 @@ const ACCENTS = [
 ];
 
 export default function ReelCard({ reel, index = 0 }) {
-  const navigate  = useNavigate();
-  const cardRef   = useRef(null);
   const [hovered, setHovered] = useState(false);
   const accent = ACCENTS[index % ACCENTS.length];
-
-  const handleNavigate = () => {
-    navigate(`/portfolio/${reel.slug}`);
-  };
 
   // ── Entrance animation variants ──────────────────────────
   const cardVariants = {
@@ -40,7 +34,7 @@ export default function ReelCard({ reel, index = 0 }) {
       y: 0,
       transition: {
         duration: 0.6,
-        delay: index * 0.1,
+        delay: (index % 3) * 0.08,
         ease: [0.22, 1, 0.36, 1],
       },
     },
@@ -48,24 +42,17 @@ export default function ReelCard({ reel, index = 0 }) {
 
   return (
     <motion.article
-      ref={cardRef}
       variants={cardVariants}
-      initial="hidden"
+      initial={index < 3 ? false : 'hidden'}
       whileInView="visible"
       viewport={{ once: true, margin: '-60px' }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onClick={handleNavigate}
-      role="link"
-      aria-label={`View project: ${reel.title}`}
-      style={{
-        position: 'relative',
-        cursor: 'none',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '0.75rem',
-      }}
     >
+      <Link
+        to={`/portfolio/${reel.slug}`}
+        style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}
+      >
       {/* ── Thumbnail / video placeholder ── */}
       <div
         style={{
@@ -89,7 +76,8 @@ export default function ReelCard({ reel, index = 0 }) {
           <VideoPlaceholder
             thumbnailUrl={reel.thumbnailUrl}
             title={reel.title}
-            onPlay={handleNavigate}
+            eager={index < 3}
+            sizes="(max-width: 540px) 90vw, (max-width: 900px) 45vw, 400px"
             category={reel.category}
             accentColor={accent}
             showPlay
@@ -153,6 +141,7 @@ export default function ReelCard({ reel, index = 0 }) {
           {reel.year}
         </span>
       </div>
+      </Link>
     </motion.article>
   );
 }

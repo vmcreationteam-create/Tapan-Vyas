@@ -10,12 +10,8 @@
 // ============================================================
 
 import React, { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import VideoPlaceholder from '../ui/VideoPlaceholder';
-import LazyImage from '../../utils/lazyImage';
-
-gsap.registerPlugin(ScrollTrigger);
+import { gsap } from '../../utils/scrollTrigger';
+import { mediaSrc, mediaSrcSet } from '../../utils/media';
 
 const PANELS = [
   {
@@ -122,6 +118,7 @@ export default function StorytellingSection() {
   return (
     <section
       ref={sectionRef}
+      className="story-section"
       style={{
         height: '100dvh',
         overflow: 'hidden',
@@ -133,6 +130,7 @@ export default function StorytellingSection() {
       {/* Scrolling track */}
       <div
         ref={trackRef}
+        className="story-track"
         style={{
           display: 'flex',
           height: '100%',
@@ -230,7 +228,9 @@ export default function StorytellingSection() {
               {panel.imageUrl && (
                 <div style={{ display: 'flex', width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center' }}>
                   <img
-                    src={panel.imageUrl}
+                    src={mediaSrc(panel.imageUrl)}
+                    srcSet={mediaSrcSet(panel.imageUrl)}
+                    sizes="(max-width: 768px) 90vw, 45vw"
                     alt={panel.imageAlt}
                     loading="lazy"
                     style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '4px' }}
@@ -246,7 +246,7 @@ export default function StorytellingSection() {
       <div style={{
         position: 'absolute', bottom: '2rem', left: '50%', transform: 'translateX(-50%)',
         display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', zIndex: 10,
-      }} aria-hidden="true">
+      }} className="story-hint" aria-hidden="true">
         <span style={{
           fontFamily: 'var(--font-body)', fontSize: 'var(--text-xs)',
           letterSpacing: '0.16em', textTransform: 'uppercase',
@@ -260,9 +260,10 @@ export default function StorytellingSection() {
       {/* Reduced-motion fallback — stacked vertical layout */}
       <style>{`
         @media (prefers-reduced-motion: reduce) {
-          .story-panel {
-            grid-template-columns: 1fr !important;
-          }
+          .story-section, .story-track, .story-panel { height: auto !important; }
+          .story-track { flex-direction: column; width: 100% !important; }
+          .story-panel { width: 100% !important; padding-block: 4rem !important; }
+          .story-hint { display: none !important; }
         }
         @media (max-width: 768px) {
           .story-panel {

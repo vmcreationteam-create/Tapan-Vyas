@@ -7,7 +7,6 @@
 //    thumbnailUrl {string}   — image to show in the background
 //    title        {string}   — optional label at bottom-left
 //    aspectRatio  {string}   — CSS aspect-ratio, default "16/9"
-//    onPlay       {fn}       — called when user clicks the play btn
 //    showPlay     {bool}     — show play button (default true)
 //    category     {string}   — category badge top-right
 //    accentColor  {string}   — CSS color for play ring (default saffron)
@@ -119,28 +118,20 @@ export default function VideoPlaceholder({
   thumbnailUrl,
   title,
   aspectRatio = '16/9',
-  onPlay,
   showPlay = true,
   category,
   accentColor = 'var(--saffron)',
   className = '',
   style: styleProp = {},
   imgStyle = {},
+  eager = false,
+  sizes,
 }) {
   const [hovered, setHovered] = useState(false);
-
-  const handleClick = () => {
-    if (onPlay) onPlay();
-  };
 
   return (
     <div
       className={className}
-      role={onPlay ? 'button' : undefined}
-      aria-label={onPlay ? `Play ${title ?? 'video'}` : undefined}
-      tabIndex={onPlay ? 0 : undefined}
-      onKeyDown={onPlay ? (e) => { if (e.key === 'Enter' || e.key === ' ') handleClick(); } : undefined}
-      onClick={onPlay ? handleClick : undefined}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -149,7 +140,6 @@ export default function VideoPlaceholder({
         aspectRatio,
         background: 'var(--black)',
         overflow: 'hidden',
-        cursor: onPlay ? 'none' : 'default',
         ...styleProp,
       }}
     >
@@ -161,6 +151,8 @@ export default function VideoPlaceholder({
           aspectRatio={aspectRatio}
           style={{ position: 'absolute', inset: 0 }}
           imgStyle={imgStyle}
+          eager={eager}
+          sizes={sizes}
         />
       )}
 
@@ -245,7 +237,7 @@ export default function VideoPlaceholder({
             fontSize: 'var(--text-xs)',
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
-            color: 'var(--saffron-light)',
+            color: '#f5a94e',
             backdropFilter: 'blur(4px)',
           }}
         >
@@ -290,7 +282,7 @@ export default function VideoPlaceholder({
                 fontSize: 'var(--text-md)',
                 fontWeight: 400,
                 letterSpacing: '0.04em',
-                color: 'var(--white)',
+                color: '#f7f0e6',
                 lineHeight: 1.2,
               }}
             >

@@ -4,7 +4,7 @@
 // ============================================================
 
 import React, { lazy, Suspense } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 import HeroSection        from '../components/sections/HeroSection';
@@ -12,7 +12,6 @@ import HeroSection        from '../components/sections/HeroSection';
 import SectionHeading     from '../components/ui/SectionHeading';
 import VideoPlaceholder   from '../components/ui/VideoPlaceholder';
 import useScrollReveal    from '../hooks/useScrollReveal';
-import { useTitle }       from '../hooks/useTitle';
 import { projects }       from '../data/projects';
 
 // Lazy load heavy scroll section
@@ -23,12 +22,7 @@ const StorytellingSection = lazy(() =>
 
 // ── Selected Projects Section ─────────────────────────────────
 function SelectedProjectCard({ project, index }) {
-  const navigateHook = useNavigate();
   const [hovered, setHovered] = React.useState(false);
-  const navigate = React.useCallback(
-    () => navigateHook(`/portfolio/${project.slug}`),
-    [project.slug, navigateHook]
-  );
 
   const isEven = index % 2 === 0;
 
@@ -37,21 +31,24 @@ function SelectedProjectCard({ project, index }) {
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.7, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
-      onClick={navigate}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        display: 'grid',
-        gridTemplateColumns: isEven ? '1fr 1fr' : '1fr 1fr',
-        gap: '2rem',
-        alignItems: 'center',
-        cursor: 'none',
         paddingBlock: '2rem',
         borderBottom: '1px solid rgba(200,169,110,0.08)',
       }}
-      className="project-card-grid"
     >
+      <Link
+        to={`/portfolio/${project.slug}`}
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          gap: '2rem',
+          alignItems: 'center',
+        }}
+        className="project-card-grid"
+      >
       {/* Media — left on even, right on odd */}
       <div style={{ order: isEven ? 0 : 1 }}>
         <div
@@ -65,9 +62,7 @@ function SelectedProjectCard({ project, index }) {
           <VideoPlaceholder
             thumbnailUrl={project.thumbnailUrl}
             title={project.title}
-            titleHindi={project.titleHindi}
             accentColor={project.accentColor || 'var(--saffron)'}
-            onPlay={navigate}
             aspectRatio="16/9"
           />
         </div>
@@ -152,6 +147,7 @@ function SelectedProjectCard({ project, index }) {
           </svg>
         </div>
       </div>
+      </Link>
     </motion.article>
   );
 }
@@ -266,8 +262,6 @@ function CTASection() {
 
 // ── Page assembly ─────────────────────────────────────────────
 export default function Home() {
-  useTitle('');
-
   return (
     <>
       <HeroSection />

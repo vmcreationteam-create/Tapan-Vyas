@@ -1,19 +1,17 @@
-// src/main.jsx
-// ============================================================
-//  Entry Point — React DOM render
-//  Lenis smooth scroll is initialised inside SmoothScrollProvider
-//  so this file stays intentionally minimal.
-// ============================================================
-
 import React from 'react';
-import ReactDOM from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 
-// Global styles are imported inside App.jsx so that Vite's
-// CSS code-splitting works correctly with lazy routes.
-
-ReactDOM.createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root');
+const app = (
   <React.StrictMode>
-    <App />
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </React.StrictMode>
 );
+
+// Production pages are prerendered; the dev server sends an empty root.
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

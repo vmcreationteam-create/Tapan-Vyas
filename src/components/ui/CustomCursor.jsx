@@ -10,20 +10,18 @@ import React, { useEffect, useRef, useState } from 'react';
 
 export default function CustomCursor() {
   const cursorRef = useRef(null);
-  const posRef    = useRef({ x: -100, y: -100 });
-  const rafRef    = useRef(null);
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // We remove the early return so the cursor is visible even if animations are off in Windows.
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
     setVisible(true);
 
-    const onMove = (e) => {
-      posRef.current = { x: e.clientX, y: e.clientY };
+    const moveTo = (x, y) => {
+      if (cursorRef.current) cursorRef.current.style.transform = `translate(${x - 16}px, ${y - 16}px)`;
     };
+    const onMove = (e) => moveTo(e.clientX, e.clientY);
 
     const onOver = (e) => {
       const el = e.target.closest(
@@ -32,20 +30,7 @@ export default function CustomCursor() {
       setHovered(!!el);
     };
 
-    const onLeave = () => {
-      posRef.current = { x: -200, y: -200 };
-    };
-
-    // Single SVG cursor — centred on pointer via 16px offset (half of 32px)
-    const animate = () => {
-      const el = cursorRef.current;
-      if (el) {
-        const { x, y } = posRef.current;
-        el.style.transform = `translate(${x - 16}px, ${y - 16}px)`;
-      }
-      rafRef.current = requestAnimationFrame(animate);
-    };
-    rafRef.current = requestAnimationFrame(animate);
+    const onLeave = () => moveTo(-200, -200);
 
     document.addEventListener('mousemove', onMove);
     document.addEventListener('mouseover', onOver);
@@ -55,7 +40,6 @@ export default function CustomCursor() {
       document.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseover', onOver);
       document.removeEventListener('mouseleave', onLeave);
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, []);
 
@@ -77,6 +61,7 @@ export default function CustomCursor() {
           left: 0,
           zIndex: 999999,
           pointerEvents: 'none',
+          transform: 'translate(-200px, -200px)',
           willChange: 'transform',
         }}
       >

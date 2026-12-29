@@ -16,9 +16,9 @@ import { ArrowLeft, ArrowRight, Play } from 'lucide-react';
 
 import { getReelBySlug, getAdjacentReels } from '../data/reels';
 import useScrollReveal from '../hooks/useScrollReveal';
-import { useTitle } from '../hooks/useTitle';
 
 import YouTubeEmbed from '../components/ui/YouTubeEmbed';
+import { mediaSrc, mediaSrcSet } from '../utils/media';
 
 // ── Mandala credit divider ────────────────────────────────────
 function CreditDivider({ accent = 'var(--gold)' }) {
@@ -42,11 +42,29 @@ function CreditDivider({ accent = 'var(--gold)' }) {
   );
 }
 
+// ── Poster behind the play button ─────────────────────────────
+function Poster({ reel }) {
+  const image = {
+    src: mediaSrc(reel.thumbnailUrl),
+    srcSet: mediaSrcSet(reel.thumbnailUrl),
+    style: { position: 'absolute', inset: 0, width: '100%', height: '100%' },
+  };
+  return (
+    <>
+      <img {...image} sizes="480px" alt="" style={{ ...image.style, objectFit: 'cover', filter: 'blur(28px)', transform: 'scale(1.15)' }} />
+      <img {...image} sizes="(max-width: 768px) 90vw, 800px" alt={`${reel.title} poster`} fetchPriority="high" style={{ ...image.style, objectFit: 'contain' }} />
+      <div aria-hidden="true" style={{ ...image.style, background: 'rgba(6,5,10,0.55)' }} />
+    </>
+  );
+}
+
 // ── Video embed section ───────────────────────────────────────
 function VideoEmbed({ reel }) {
   const [playing,   setPlaying]   = useState(false);
   const [playerReady, setPlayerReady] = useState(false);
-  const [hasError,    setHasError]    = useState(false);
+  // YouTube reports a blocked embed inside its own frame, so we cannot detect
+  // it here. Set "embeddable": false in portfolio.json for those trailers.
+  const hasError = reel.embeddable === false;
 
   return (
     <div
@@ -58,14 +76,15 @@ function VideoEmbed({ reel }) {
         overflow: 'hidden',
       }}
     >
+      {!playing && <Poster reel={reel} />}
+
       {/* ── Placeholder shown until play is clicked ── */}
-      {!playing && !hasError && (
+      {!playing && !hasError && reel.videoUrl && (
         <div
           style={{
             position: 'absolute',
             inset: 0,
             zIndex: 2,
-            background: 'var(--off-black)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -73,20 +92,6 @@ function VideoEmbed({ reel }) {
             gap: '1.5rem',
           }}
         >
-          {/* Shimmer */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background:
-                'linear-gradient(90deg, var(--gray-dark) 0%, var(--gray-mid) 50%, var(--gray-dark) 100%)',
-              backgroundSize: '200% 100%',
-              animation: 'shimmer 2.2s ease-in-out infinite',
-              opacity: 0.5,
-            }}
-          />
-
           {/* Rangoli ring play button */}
           <button
             onClick={() => setPlaying(true)}
@@ -164,7 +169,7 @@ function VideoEmbed({ reel }) {
                   fontFamily: 'var(--font-display)',
                   fontSize: 'var(--text-xl)',
                   fontWeight: 300,
-                  color: 'var(--white)',
+                  color: '#f7f0e6',
                   letterSpacing: '0.04em',
                 }}
               >
@@ -176,7 +181,7 @@ function VideoEmbed({ reel }) {
                   fontSize: 'var(--text-xs)',
                   letterSpacing: '0.18em',
                   textTransform: 'uppercase',
-                  color: 'var(--white-muted)',
+                  color: '#e2c99a',
                   marginTop: '0.4rem',
                 }}
               >
@@ -194,7 +199,6 @@ function VideoEmbed({ reel }) {
           playing
           controls
           onReady={() => setPlayerReady(true)}
-          onError={() => setHasError(true)}
           style={{
             opacity: playerReady ? 1 : 0,
             transition: 'opacity 0.5s ease',
@@ -212,7 +216,6 @@ function VideoEmbed({ reel }) {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            background: 'var(--off-black)',
             gap: '1.5rem',
             zIndex: 3,
           }}
@@ -221,11 +224,11 @@ function VideoEmbed({ reel }) {
             style={{
               fontFamily: 'var(--font-body)',
               fontSize: 'var(--text-sm)',
-              color: 'var(--white-dim)',
+              color: '#f7f0e6',
               letterSpacing: '0.05em',
             }}
           >
-            This video has embedding disabled by the owner.
+            This trailer plays on YouTube only.
           </p>
           <a
             href={reel.videoUrl}
@@ -387,18 +390,6 @@ export default function ReelPage() {
   const { slug }           = useParams();
   const navigate           = useNavigate();
   const reel               = getReelBySlug(slug);
-
-  useTitle(
-    reel
-      ? `${reel.title} (${reel.year}) | Tapan Vyas — Director of Photography`
-      : 'Project Not Found | Tapan Vyas',
-    reel
-      ? {
-          description: `${reel.title} (${reel.year}), a ${reel.category} shot by Tapan Vyas as Director of Photography. Directed by ${reel.credits?.director}${reel.credits?.cast ? `, starring ${reel.credits.cast}` : ''}.`,
-          image: reel.thumbnailUrl,
-        }
-      : { noindex: true }
-  );
 
   const { prev, next }     = reel ? getAdjacentReels(slug) : {};
   const infoRef            = useScrollReveal({ delay: 0 });

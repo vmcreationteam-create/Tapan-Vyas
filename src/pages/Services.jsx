@@ -8,13 +8,9 @@
 
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
 import { services } from '../data/services';
-import { useTitle } from '../hooks/useTitle';
-
-gsap.registerPlugin(ScrollTrigger);
+import { gsap, ScrollTrigger } from '../utils/scrollTrigger';
 
 // ── Accents ───────────────────────────────────────────────────
 const ACCENTS = [
@@ -57,24 +53,17 @@ function SprocketDots({ color }) {
 }
 
 // ── Typewriter text ───────────────────────────────────────────
-// chars start invisible; GSAP reveals them via containerAnimation
+// Words start invisible; GSAP reveals them via containerAnimation.
 function TypewriterText({ text }) {
   return (
-    <span aria-label={text}>
-      {text.split('').map((char, i) => (
-        <span 
-          key={i} 
-          className="tw-char" 
-          style={{ 
-            opacity: 0, 
-            whiteSpace: char === ' ' ? 'pre-wrap' : 'normal'
-          }} 
-          aria-hidden="true"
-        >
-          {char}
-        </span>
-      ))}
-    </span>
+    <>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {text.split(' ').map((word, i) => (
+          <span key={i} className="tw-char" style={{ opacity: 0 }}>{word} </span>
+        ))}
+      </span>
+    </>
   );
 }
 
@@ -119,8 +108,8 @@ function ServicePanel({ service, index, accent, totalPanels }) {
       {/* ── Content — centred, max 680px, symmetric padding ── */}
       <div style={{
         position: 'relative', zIndex: 2,
-        width: '100%', maxWidth: '680px',
-        padding: '0 0', boxSizing: 'border-box',
+        width: '100%', maxWidth: '768px',
+        padding: '0 2.75rem', boxSizing: 'border-box',
       }}>
 
         {/* Icon */}
@@ -221,11 +210,6 @@ function ProgressBar({ wrapperRef }) {
 
 // ── Page ─────────────────────────────────────────────────────
 export default function Services() {
-  useTitle('Cinematography Services | Tapan Vyas — DOP for Films & Commercials', {
-    description:
-      'Tapan Vyas offers cinematography, commercial filmmaking, music video direction, short films, creative direction, and advertisement production across India.',
-  });
-
   const wrapperRef = useRef(null);
   const trackRef   = useRef(null);
   const sectionRef = useRef(null);

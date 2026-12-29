@@ -5,18 +5,16 @@
 // ============================================================
 
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 
 import Navbar          from './components/layout/Navbar';
 import Footer          from './components/layout/Footer';
 import PageTransition  from './components/layout/PageTransition';
-import LoadingScreen   from './components/layout/LoadingScreen';
+import SeoHead         from './components/layout/SeoHead';
 import CustomCursor    from './components/ui/CustomCursor';
 import SmoothScrollProvider from './components/layout/SmoothScrollProvider';
-import ScrollToTop      from './components/layout/ScrollToTop';
 import { ThemeProvider } from './hooks/useTheme';
-import { useTitle }     from './hooks/useTitle';
 
 import './styles/globals.css';
 
@@ -148,8 +146,6 @@ function AnimatedRoutes() {
 
 // ── 404 Page ─────────────────────────────────────────────────
 function NotFound() {
-  useTitle('Page Not Found | Tapan Vyas', { noindex: true });
-
   return (
     <div
       style={{
@@ -209,25 +205,19 @@ function NotFound() {
 export default function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter>
-        <ScrollToTop />
-        <SmoothScrollProvider>
-          {/* Custom cursor — rendered outside page flow */}
-          <CustomCursor />
+      <SeoHead />
+      <SmoothScrollProvider>
+        {/* Custom cursor — rendered outside page flow */}
+        <CustomCursor />
 
-          {/* Initial loading screen */}
-          <LoadingScreen />
+        <Navbar />
 
-          {/* Site shell */}
-          <Navbar />
+        <main id="main-content">
+          <AnimatedRoutes />
+        </main>
 
-          <main id="main-content">
-            <AnimatedRoutes />
-          </main>
-
-          <Footer />
-        </SmoothScrollProvider>
-      </BrowserRouter>
+        <Footer />
+      </SmoothScrollProvider>
     </ThemeProvider>
   );
 }

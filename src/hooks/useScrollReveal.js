@@ -31,6 +31,9 @@ export default function useScrollReveal({
     const el = ref.current;
     if (!el) return;
 
+    // Already on screen: hiding it now would make it blink.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+
     // Apply base reveal class + optional delay
     el.classList.add('reveal');
     if (delay) el.style.transitionDelay = `${delay}ms`;

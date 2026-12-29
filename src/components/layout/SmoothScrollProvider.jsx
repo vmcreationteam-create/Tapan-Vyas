@@ -1,67 +1,30 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
-export const LenisContext = React.createContext(null);
+import { setLenis, getLenis } from '../../utils/smoothScroll';
 
 export default function SmoothScrollProvider({ children }) {
-  const lenisRef = useRef(null);
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    // Skip on reduced-motion preference
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const lenis = new Lenis({
-      lerp: 0.08, // Physics-based linear interpolation for fluid motion
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
-      syncTouch: true, // Native touch scrolling feel
-    });
-
-    lenisRef.current = lenis;
-
-    // Check if the preloader will be visible
-    const lsSeen = sessionStorage.getItem('ls_seen');
-    if (!lsSeen) {
-      // Pause Lenis until the loader-complete event fires
-      lenis.stop();
-    }
-
-    const handleLoaderComplete = () => {
-      lenis.start();
-      setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 100);
-    };
-
-    window.addEventListener('loader-complete', handleLoaderComplete);
-
-    // Hook into GSAP ScrollTrigger
-    lenis.on('scroll', ScrollTrigger.update);
-
-    // Hook into GSAP ticker so ScrollTrigger stays in sync
-    const updateRaf = (time) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(updateRaf);
-    gsap.ticker.lagSmoothing(0);
-
+    // Touch keeps the browser's own scrolling; only the wheel is smoothed.
+    const lenis = new Lenis({ lerp: 0.08, autoRaf: true });
+    setLenis(lenis);
     return () => {
-      window.removeEventListener('loader-complete', handleLoaderComplete);
-      gsap.ticker.remove(updateRaf);
+      setLenis(null);
       lenis.destroy();
-      lenisRef.current = null;
     };
   }, []);
 
-  return (
-    <LenisContext.Provider value={lenisRef}>
-      {children}
-    </LenisContext.Provider>
-  );
+  useEffect(() => {
+    // Lenis must do the jump itself. It overrides window.scrollTo while a
+    // wheel scroll is still easing out, which left new pages part-way down.
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+    else window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return children;
 }

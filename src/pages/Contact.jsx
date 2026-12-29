@@ -12,7 +12,6 @@ import { motion } from 'framer-motion';
 import { Instagram, Youtube, Linkedin, Film, Facebook, Send } from 'lucide-react';
 import { socialLinks, contactInfo } from '../data/socialLinks';
 import useScrollReveal from '../hooks/useScrollReveal';
-import { useTitle } from '../hooks/useTitle';
 
 // ── Vimeo icon (Lucide doesn't include it) ───────────────────
 function VimeoIcon({ size = 18 }) {
@@ -138,10 +137,6 @@ function Field({ label, name, type = 'text', multiline = false, required = false
 
 // ── Page ─────────────────────────────────────────────────────
 export default function Contact() {
-  useTitle('Contact Tapan Vyas | Cinematographer & Director of Photography', {
-    description:
-      'Get in touch with Tapan Vyas for cinematography and Director of Photography projects — feature films, commercials, music videos, and documentaries across India.',
-  });
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
