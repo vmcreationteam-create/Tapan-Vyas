@@ -270,8 +270,10 @@ function VideoEmbed({ reel }) {
 function CreditsSection({ credits, accentColor }) {
   const LABEL_MAP = {
     director:   { en: 'Director'          },
+    writer:     { en: 'Writer'            },
     cast:       { en: 'Cast'              },
     production: { en: 'Production'        },
+    platform:   { en: 'Platform'          },
     dop:        { en: 'Director of Photography' },
     editor:     { en: 'Editor'            },
   };

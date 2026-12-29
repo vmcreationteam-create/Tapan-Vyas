@@ -2,6 +2,13 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/portfolio/vaat-vaat-ma-3",
+      "destination": "/portfolio/vaat-vaat-ma-adla-badli",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)\\.(js|css)",

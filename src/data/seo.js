@@ -110,7 +110,9 @@ function filmSchema(reel, description) {
     // Vahali credits its production company as director; schema.org wants a Person.
     ...(credits.director !== credits.production && { director: people(credits.director) }),
     actor: people(credits.cast),
-    productionCompany: credits.production.split(', ').map((name) => ({ '@type': 'Organization', name })),
+    ...(credits.production && {
+      productionCompany: credits.production.split(', ').map((name) => ({ '@type': 'Organization', name })),
+    }),
     contributor: { '@type': 'Role', roleName: 'Director of Photography', contributor: { '@id': PERSON_ID } },
     ...(videoId &&
       reel.trailerDate && {

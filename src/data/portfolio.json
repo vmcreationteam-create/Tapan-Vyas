@@ -79,7 +79,7 @@
         "dop": "Tapan Vyas",
         "director": "Saandeep Patel",
         "cast": "Malhar Thakar, Aarohi Patel",
-        "production": "Zen Music"
+        "production": "Coconut Motion Pictures, Akshar Communications"
       },
       "featured": false,
       "trailerDate": "2026-01-24T06:24:03-08:00",
@@ -129,6 +129,7 @@
       "credits": {
         "dop": "Tapan Vyas",
         "director": "Eventus India Entertainment",
+        "writer": "Gaurav Naik",
         "cast": "Bhavin Bhanushali, Mazel Vyas, Sachin Parikh",
         "production": "Eventus India Entertainment"
       },
@@ -180,7 +181,7 @@
         "dop": "Tapan Vyas",
         "director": "Saandeep Patel",
         "cast": "Hitu Kanodia, Mona Thiba Kanodia, Netri Trivedi",
-        "production": "Akshar Communications"
+        "platform": "OHO Gujarati"
       },
       "featured": false,
       "trailerDate": "2021-11-01T09:17:47-07:00",
@@ -197,7 +198,7 @@
         "dop": "Tapan Vyas",
         "director": "Vaibhav Kerlekar",
         "cast": "Jhinal Belani, Bhaumik Sampat",
-        "production": "Shemaroo Gujarati"
+        "platform": "ShemarooMe"
       },
       "featured": false,
       "trailerDate": "2021-09-12T22:30:01-07:00",
@@ -231,7 +232,7 @@
         "dop": "Tapan Vyas",
         "director": "Vaibhav Kerlekar",
         "cast": "Muni Jha, Bhaumik Sampat, Jhinal Belani",
-        "production": "Shemaroo Gujarati"
+        "platform": "ShemarooMe"
       },
       "featured": false,
       "trailerDate": "2023-12-04T05:30:28-08:00",
@@ -351,7 +352,7 @@
         "dop": "Tapan Vyas",
         "director": "Kartavya Shah",
         "cast": "Malhar Thakar, Puja Joshi",
-        "production": "Shemaroo Gujarati"
+        "platform": "ShemarooMe"
       },
       "featured": false,
       "trailerDate": "2024-02-12T21:37:16-08:00",
@@ -458,23 +459,6 @@
       "featured": false,
       "trailerDate": "2018-06-17T05:14:01-07:00",
       "description": "Aaditya returns from the USA to fulfil his grandfather’s last wish, a study of Gujarat’s meteor showers. With Chanda beside him, it becomes a journey across the state. Directed and shot by Tapan Vyas."
-    },
-    {
-      "slug": "vaat-vaat-ma-3",
-      "title": "Vaat Vaat Ma 3",
-      "category": "Web Series",
-      "year": 2023,
-      "thumbnailUrl": "/assets/vaat vaat ma 3.webp",
-      "videoUrl": "https://youtu.be/n4VlTvZcGdE",
-      "credits": {
-        "dop": "Tapan Vyas",
-        "director": "Kartavya Shah",
-        "cast": "Malhar Thakar, Puja Joshi",
-        "production": "Shemaroo Gujarati"
-      },
-      "featured": false,
-      "trailerDate": "2024-02-12T21:37:16-08:00",
-      "description": "Malhar Thakar and Puja Joshi return in the Gujarati romantic comedy series."
     }
   ],
   "projects": [
