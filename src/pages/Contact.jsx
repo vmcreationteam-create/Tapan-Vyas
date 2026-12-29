@@ -34,7 +34,7 @@ const ICON_MAP = {
 const PROJECT_TYPES = ['Feature film', 'Web series', 'Short film', 'Commercial or brand film', 'Music video', 'Something else'];
 
 // ── Form field ────────────────────────────────────────────────
-function Field({ label, name, type = 'text', multiline = false, options, required = false, value, onChange, error }) {
+function Field({ label, name, type = 'text', multiline = false, options, required = false, maxLength, value, onChange, error }) {
   const [focused, setFocused] = useState(false);
 
   const borderColor = error
@@ -108,6 +108,7 @@ function Field({ label, name, type = 'text', multiline = false, options, require
           id={name}
           name={name}
           rows={5}
+          maxLength={maxLength}
           value={value}
           onChange={onChange}
           onFocus={() => setFocused(true)}
@@ -121,6 +122,7 @@ function Field({ label, name, type = 'text', multiline = false, options, require
           id={name}
           name={name}
           type={type}
+          maxLength={maxLength}
           value={value}
           onChange={onChange}
           onFocus={() => setFocused(true)}
@@ -152,7 +154,7 @@ function Field({ label, name, type = 'text', multiline = false, options, require
 
 // ── Page ─────────────────────────────────────────────────────
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', projectType: '', subject: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', projectType: '', subject: '', message: '', leave_blank: '' });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -196,6 +198,12 @@ export default function Contact() {
       // Focus the first errored field
       const firstErrorField = Object.keys(validationErrors)[0];
       document.getElementById(firstErrorField)?.focus();
+      return;
+    }
+
+    // People never see this field, so only bots fill it in.
+    if (form.leave_blank) {
+      setSubmitted(true);
       return;
     }
 
@@ -415,9 +423,14 @@ export default function Contact() {
             </motion.div>
           ) : (
             <form onSubmit={handleSubmit} noValidate>
+              <div aria-hidden="true" style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clipPath: 'inset(50%)' }}>
+                <label htmlFor="leave_blank">Leave this empty</label>
+                <input id="leave_blank" name="leave_blank" tabIndex={-1} autoComplete="off" value={form.leave_blank} onChange={handleChange} />
+              </div>
               <Field
                 label="Name"
                 name="name"
+                maxLength={100}
                 required
                 value={form.name}
                 onChange={handleChange}
@@ -426,6 +439,7 @@ export default function Contact() {
               <Field
                 label="Email"
                 name="email"
+                maxLength={254}
                 type="email"
                 required
                 value={form.email}
@@ -442,12 +456,14 @@ export default function Contact() {
               <Field
                 label="Subject"
                 name="subject"
+                maxLength={150}
                 value={form.subject}
                 onChange={handleChange}
               />
               <Field
                 label="Message"
                 name="message"
+                maxLength={5000}
                 multiline
                 required
                 value={form.message}

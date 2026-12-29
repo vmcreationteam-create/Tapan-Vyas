@@ -186,9 +186,11 @@ export default function Navbar() {
   const location                  = useLocation();
 
   // Close menu on route change
-  useEffect(() => {
+  const [menuPath, setMenuPath]   = useState(location.pathname);
+  if (menuPath !== location.pathname) {
+    setMenuPath(location.pathname);
     setMenuOpen(false);
-  }, [location.pathname]);
+  }
 
   // Detect scroll to intensify navbar bg
   useEffect(() => {

@@ -16,6 +16,8 @@ export default function CustomCursor() {
   useEffect(() => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
+    // The prerendered page can't know about the mouse, so this waits for the browser.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setVisible(true);
 
     const moveTo = (x, y) => {
