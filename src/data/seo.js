@@ -39,6 +39,11 @@ const PAGES = {
       'Contact Tapan Vyas for cinematography and Director of Photography work on feature films, commercials, music videos and documentaries across India.',
     crumb: 'Contact',
   },
+  '/privacy': {
+    title: 'Privacy | Tapan Vyas',
+    description: 'How tapanvyas.com handles contact form messages, visit counts and cookies.',
+    crumb: 'Privacy',
+  },
 };
 
 const NOT_FOUND = {

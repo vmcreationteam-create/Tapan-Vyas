@@ -12,6 +12,7 @@ import { motion } from 'framer-motion';
 import { Instagram, Youtube, Linkedin, Film, Facebook, Send } from 'lucide-react';
 import { socialLinks, contactInfo } from '../data/socialLinks';
 import useScrollReveal from '../hooks/useScrollReveal';
+import { track } from '../utils/analytics';
 
 // ── Vimeo icon (Lucide doesn't include it) ───────────────────
 function VimeoIcon({ size = 18 }) {
@@ -233,6 +234,7 @@ export default function Contact() {
           const data = await res.json();
           if (data.result === 'success') {
             setSubmitted(true);
+            track('generate_lead');
           } else {
             throw new Error(data.message || 'Submission failed on server');
           }

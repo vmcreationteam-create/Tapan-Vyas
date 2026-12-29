@@ -10,6 +10,7 @@ import { AnimatePresence } from 'framer-motion';
 
 import Navbar          from './components/layout/Navbar';
 import Footer          from './components/layout/Footer';
+import ConsentBar      from './components/layout/ConsentBar';
 import PageTransition  from './components/layout/PageTransition';
 import SeoHead         from './components/layout/SeoHead';
 import NotFound        from './pages/NotFound';
@@ -26,6 +27,7 @@ const ReelPage  = lazy(() => import('./pages/ReelPage'));
 const About     = lazy(() => import('./pages/About'));
 const Services  = lazy(() => import('./pages/Services'));
 const Contact   = lazy(() => import('./pages/Contact'));
+const Privacy   = lazy(() => import('./pages/Privacy'));
 
 
 // ── Page Fallback ────────────────────────────────────────────
@@ -131,6 +133,17 @@ function AnimatedRoutes() {
           }
         />
 
+        <Route
+          path="/privacy"
+          element={
+            <PageTransition>
+              <Suspense fallback={<PageFallback />}>
+                <Privacy />
+              </Suspense>
+            </PageTransition>
+          }
+        />
+
         {/* 404 fallback */}
         <Route
           path="*"
@@ -162,6 +175,7 @@ export default function App() {
         </main>
 
         <Footer />
+        <ConsentBar />
       </SmoothScrollProvider>
     </ThemeProvider>
   );

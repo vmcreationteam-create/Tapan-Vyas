@@ -6,6 +6,7 @@ const FORM_URL = 'https://script.google.com/**';
 // Tests must never reach the real contact form, which sends real email.
 test.beforeEach(async ({ page }) => {
   await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
+  await page.addInitScript(() => localStorage.getItem('analytics-choice') ?? localStorage.setItem('analytics-choice', 'declined'));
 });
 
 test('every page exists and has no broken links', async ({ request }) => {

@@ -13,6 +13,7 @@ const PAGE_MODULES = {
   '/about': ['src/pages/About.jsx'],
   '/services': ['src/pages/Services.jsx'],
   '/contact': ['src/pages/Contact.jsx'],
+  '/privacy': ['src/pages/Privacy.jsx'],
 };
 
 const escape = (s) =>
